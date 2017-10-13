@@ -1,5 +1,8 @@
 The documentation for the current release of GridLAB-D is provided by the [GridLAB-D Project on ShoutWiki](http://gridlab-d.shoutwiki.com/wiki/Main_Page).  The documentation on this site is only for the improvements supported by this repository.
 
+# How To
+* [[Install]]
+
 # Macros
 * [[Insert]]
 
