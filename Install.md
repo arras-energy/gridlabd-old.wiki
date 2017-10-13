@@ -1,6 +1,6 @@
 The following is the basic procedure for installing GridLAB-D from this GitHub project.
 
-# Mac OSX
+# Mac OSX and Linux
 
 1. Brew
 ~~~
