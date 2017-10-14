@@ -35,11 +35,24 @@ If not, change your `PATH` environment variable so it does.
 % brew install armadillo
 ~~~
 
-4. Customize:
-
+4. Autoconf and customize:
 ~~~
+% ./autoconf -isf
 % ./customize status
+Enabled: gismo
+Disabled: rest comm control debug matlab network plc transactive powernet
+~~~
+You can learn how to change which modules are enabled using `./customize help`. Then you can check the build configuration with the command:
+~~~
 % ./customize configure status
+--enable-silent-rules
+--prefix=/usr/local
+--with-mysql=/usr/local
+'CXXFLAGS=-w -O2'
+'CFLAGS=-w -O2'
+~~~
+You can learn how to change the configuration using `./customize configure help`. Then you can configure using the customized configuration with the command
+~~~
 % ./customize configure
 ~~~
 
