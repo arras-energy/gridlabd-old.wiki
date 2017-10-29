@@ -9,3 +9,6 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 # MySQL
 * [[Database]]
 * [[Player]]
+
+# Server
+* [[Find]]
