@@ -27,19 +27,19 @@ When the command is unsuccessful, the <code><<<DATA>>></code> block contains the
 
 === STATUS ===
 
-When a <code>STATUS</code> message is receive, no action is taken and the return message contains current state of the circuit.
+When a <code>STATUS</code> message is received, no action is taken and the reply message contains current state of the circuit.
 
 === RESET ===
 
-When a <code>RESET</code> message is receive, the circuit breaker is reset and the return message contains current state of the circuit.
+When a <code>RESET</code> message is received, the circuit breaker is reset and the reply message contains current state of the circuit.
 
 === OPEN ===
 
-When a <code>OPEN</code> message is receive, no circuit breaker is tripped and the return message contains current state of the circuit.
+When a <code>OPEN</code> message is received, the circuit breaker is tripped and the reply message contains current state of the circuit.
 
 === CONTROL=''value'' ===
 
-When a <code>CONTROL</code> message is receive, the power control reference is set and the return message contains current state of the circuit.
+When a <code>CONTROL</code> message is received, the circuit power control reference is set and the reply message contains current state of the circuit.
 
 == Controller Design ==
 
