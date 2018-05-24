@@ -10,7 +10,7 @@ where <code><<<MAXAMPS>>></code> is the current trip setting, <code><<<VMIN>>></
 
 == Messages ==
 
-The ''circuit'' method accepts messages of the form
+After initialization, the <code>circuit</code> property accepts messages of the form
   <<<ENDUSE>>>&<<<COMMAND>>>
 where <code><<<STATUS>>></code> is the enduse name of the circuit, and <code><<<COMMAND>>></code> is one of the commands described below.  
 
