@@ -5,8 +5,9 @@ The following is the basic procedure for installing GridLAB-D from this GitHub p
 1. Brew
 ~~~
 % ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-% sudo brew doctor
+% brew doctor
 ~~~
+(some older versions of MacOS may require you to use `sudo brew doctor`)
 
 2. Build tools:
 ~~~
