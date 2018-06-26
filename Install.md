@@ -40,7 +40,7 @@ If not, change your `PATH` environment variable so it does.
 ~~~
 % mkdir source
 % cd source
-% git clone https://github.com/dchassin .
+% git clone https://github.com/dchassin/gridlabd .
 % autoreconf -isf
 % ./customize status
 Enabled:
