@@ -60,9 +60,21 @@ You can learn how to change the configuration using `./customize configure help`
 % ./customize configure
 ~~~
 
-5. Build, install, and validate:
+5. Build:
 ~~~
 % make
+~~~
+
+Some possible issues you may encounter:
+
+* If you used `brew` to install `xerces-c` and you find the `configure` doesn't find it, then you can use the `third_party/install_xerces` script to install `xerces-c` correctly.  Enter the command `(cd third_party ; . install_xerces)` when in your source folder.
+
+* If you encounter an issue with the `fmin` definition in `platform.h` when used in `connection.cpp` you can replace `min(comma,semic)` with `(comma<semic?comma:semic)`.
+
+* Some more recent MacOS users have encountered a problem with `powerflow/emissions`.  If you don't need the emissions, you can disable it by removing references to it in `powerflow/Makefile.mk` and `powerflow/init.cpp`.
+
+6. Install and validate
+~~~
 % make install
 % make validate
 ~~~
