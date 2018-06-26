@@ -36,12 +36,15 @@ If not, change your `PATH` environment variable so it does.
 % brew install armadillo
 ~~~
 
-4. Autoreconf and customize:
+4. Download, autoreconf and customize:
 ~~~
+% mkdir source
+% cd source
+% git clone https://github.com/dchassin .
 % autoreconf -isf
 % ./customize status
-Enabled: gismo
-Disabled: rest comm control debug matlab network plc transactive powernet
+Enabled:
+Disabled: rest comm control debug matlab network plc gismo transactive powernet blockchain
 ~~~
 You can learn how to change which modules are enabled using `./customize help`. Then you can check the build configuration with the command:
 ~~~
@@ -59,6 +62,7 @@ You can learn how to change the configuration using `./customize configure help`
 
 5. Build, install, and validate:
 ~~~
+% make
 % make install
 % make validate
 ~~~
