@@ -36,9 +36,9 @@ If not, change your `PATH` environment variable so it does.
 % brew install armadillo
 ~~~
 
-4. Autoconf and customize:
+4. Autoreconf and customize:
 ~~~
-% ./autoconf -isf
+% autoreconf -isf
 % ./customize status
 Enabled: gismo
 Disabled: rest comm control debug matlab network plc transactive powernet
