@@ -60,11 +60,15 @@ You can learn how to change the configuration using `./customize configure help`
 % ./customize configure
 ~~~
 
-If using OS High Sierra (10.13) use 'develop' branch of: 
+If using OS High Sierra (10.13) 
+
+use 'develop' branch of: 
+
 https://github.com/gridlab-d/gridlab-d.git
 
-~~~
 configure as: 
+
+~~~
 %./configure --prefix=/usr/local 'CXXFLAGS=-w -O2' --with-xerces=/usr/local --with-mysql=/usr/local --enable-silent-rules 'CFLAGS=-w -O2'
 ~~~
 
