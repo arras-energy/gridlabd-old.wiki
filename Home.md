@@ -3,8 +3,9 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 # How To
 * [[Install]]
 
-# Macros
-* [[Insert]]
+# GLM Language
+* [[Insert]] macro
+* [[Events]] handlers
 
 # MySQL
 * [[Database]]
