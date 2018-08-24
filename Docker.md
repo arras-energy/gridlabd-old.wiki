@@ -10,3 +10,11 @@ host% docker run -it centos bash
 This could take a while.
 
 We are working on a docker centos-gridlabd image.  Stand by.
+
+Here is the script is easy Copy/Paste form
+~~~~
+cd /tmp
+curl https://raw.githubusercontent.com/dchassin/gridlabd/master/utilities/docker/centos-setup.sh -o setup.sh
+chmod +x setup.sh
+./setup.sh
+~~~~
