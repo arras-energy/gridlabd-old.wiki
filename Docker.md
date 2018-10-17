@@ -1,20 +1,19 @@
-To use GridLAB-D with docker, install docker on your system. Then run 
+To use the latest version of GridLAB-D with docker, install docker from see www.docker.com. Then run 
 ~~~~
-host% docker run -it centos bash
-[root@12345689abfdef /]# cd /tmp
-[root@12345689abfdef /tmp]# curl https://raw.githubusercontent.com/dchassin/gridlabd/master/utilities/docker/centos-setup.sh -o setup.sh
-[root@12345689abfdef /tmp]# chmod +x setup.sh
-[root@12345689abfdef /tmp]# ./setup.sh
-...
+host% docker pull gridlabd/slac-master:latest
+host% docker tag gridlabd/slac-master:latest gld
 ~~~~
-This could take a while.
 
-We are working on a docker centos-gridlabd image.  Stand by.
+To run your GridLAB-D docker image version of GridLAB-D:
+~~~~
+host% docker run -vit $(pwd):/model gld gridlabd -W /model my_model.glm
+~~~~
 
-Here is the script is easy Copy/Paste form
-~~~~
-cd /tmp
-curl https://raw.githubusercontent.com/dchassin/gridlabd/master/utilities/docker/centos-setup.sh -o setup.sh
-chmod +x setup.sh
-./setup.sh
-~~~~
+If you are using a system where command aliases are allowed (e.g., linux):
+~~~
+host% alias gridlabd='docker run -vit $(pwd):/model gld gridlabd -W /model'
+~~~
+After that you can use the simpler command
+~~~
+host% gridlabd my_model.glm
+~~~
