@@ -17,5 +17,9 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Modify]]
 * [[Read]]
 
+# Realtime mode
+* [[enter_realtime]]
+* [[realtime_metric]]
+
 # Residential
 * [[House]]
