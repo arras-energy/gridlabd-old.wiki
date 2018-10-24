@@ -27,3 +27,9 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 # Powerflow
 * [[pole]]
 * [[pole_configuration]]
+
+# New Capabilities
+* [[daemon]] command line option
+* [[remote]] command line option
+* [[ISO8601]] date format
+* [[json]] dump format 
