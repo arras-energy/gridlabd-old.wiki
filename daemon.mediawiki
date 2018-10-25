@@ -1,3 +1,5 @@
+GridLAB-D daemon control command
+__NOTOC__
 == Synopsis ==
 
   localhost% gridlabd --daemon [-f filename] command
