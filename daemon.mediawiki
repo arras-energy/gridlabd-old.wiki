@@ -1,11 +1,13 @@
 GridLAB-D daemon control command
+
 __NOTOC__
+
 == Synopsis ==
 
   localhost% gridlabd --daemon [-f filename] command
 
-* <TT>filename</TT> is the name of the configuration file
-* <TT>command</TT> is the daemon command
+* ''filename'' is the name of the configuration file
+* ''command'' is the daemon command
 
 == Description ==
 
@@ -14,6 +16,71 @@ The --[[daemon]] command line option is used to control the gridlabd daemon.  Th
 The daemon recognizes the standard daemon commands: <TT>start</TT>, <TT>stop</TT>, <TT>restart</TT>, and <TT>status</TT>.  
 
 The <TT>-f <I>filename</I></TT> option can used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
+
+=== Configuration ===
+
+If the daemon configuration file is found at <TT>/usr/local/etc/gridlabd.cnf</TT> or where specified by the <TT>-f</TT> option, then it is loaded and used to configure the daemon. (Note that this applies also to the --[[remote]] option.)
+
+The format of the entries in the configuration file must be
+
+  name=value
+
+where ''name'' is the name of the parameter and ''value'' is the value you wish to give it.
+
+Valid parameter names and their defaults are as follows
+
+  # default gridlabd daemon configuration
+  log=/usr/local/var/gridlabd-log
+  pid=/usr/local/var/gridlabd-pid
+  workdir=/
+  user=gridlabd.gridlabd
+  output=
+  verbose=
+  error=
+  warning=
+  debug=
+  profile=
+  progress=
+  maxbacklog=4
+  clientmask=0.0.0.0
+  port=6266
+  umask=0
+  keepalive=1
+  timeout=10
+
+The name are defined as follows
+
+* ''log'': the location of the log file
+* ''pid'': the location of the pid file
+* ''workdir'': the default working directory
+* ''user'': the user and group under which the daemon run remote commands
+* ''output'': the output stream file for commands (empty sends output to client)
+* ''verbose'': the verbose stream file for commands (empty sends output to client)
+* ''error'': the error stream file for commands (empty sends output to client)
+* ''warning'': the warning stream file for commands (empty sends output to client)
+* ''debug'': the debug stream file for commands (empty sends output to client)
+* ''profile'': the profile stream file for commands (empty sends output to client)
+* ''progress'': the process stream file for commands (empty sends output to client)
+* ''maxbacklog'': the maximum number of incoming remote commands that can wait 
+* ''clientmask'': the IP address mask for allowed incoming remote commands
+* ''port'': the TCP port on which the daemon listens for incoming remote commands
+* ''umask'': the file access mask for output during remote commands
+* ''keepalive'': the frequency with which output is sent to the remote client to ensure the connection stays open
+* ''timeout=10'': the timeout for read activity on both the ends of the remote connection
+
+=== Log ===
+
+The daemon generates a log to record all activity. By default the log is created in <TT>/usr/local/var/gridlabd-log</TT>, but this can be changed using the configuration file (see the <TT>-f</TT> option).  Log entries are formatted as follows:
+
+ [pid@time] message
+
+where <TT>pid</TT> is the process id that generated the entry, <TT>time</TT> is the time at which the entry was generated, and <TT>message</TT> is the log entry.
+
+Normally the content of the log file is purged when a new copy of the daemon starts.  If the log file name begins with a "+" character, the old content is preserved and new entries are appended.  The "+" is not included in the log file name when the file is opened by the daemon.
+
+=== Process ID ===
+
+The process of the primary daemon is saved in <TT>/usr/local/var/gridlabd-pid</TT> while the daemon is running.  When the daemon exits, the file is deleted. It is possible that the file might not be deleted, in which case the next instance of the daemon should correct the problem automatically.
 
 == Examples ==
 
