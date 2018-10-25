@@ -38,7 +38,6 @@ To disable a docker image:
 localhost% gridlabd --docker disable
 ~~~
 Subsequent gridlabd commands will use the local installation instead of the docker image `gridlabd`.
-~~~
 
 To get a list of available and active docker images:
 ~~~
