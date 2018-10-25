@@ -1,0 +1,40 @@
+== Synopsis ==
+
+  localhost% gridlabd --daemon [-f filename] command
+
+* <TT>filename</TT> is the name of the configuration file
+* <TT>command</TT> is the daemon command
+
+== Description ==
+
+The --[[daemon]] command line option is used to control the gridlabd daemon.  The daemon listens for incoming TCP connections on port 6266 by default.  Connections can be established using the --[[remote]] command line option.
+
+The daemon recognizes the standard daemon commands: <TT>start</TT>, <TT>stop</TT>, <TT>restart</TT>, and <TT>status</TT>.  
+
+The <TT>-f <I>filename</I></TT> option can used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
+
+== Examples ==
+
+To start the daemon
+
+  localhost% gridlabd --daemon start
+
+To stop the daemon
+
+  localhost% gridlabd --daemon stop
+
+To restart the daemon
+
+  localhost% gridlabd --daemon restart
+
+To get the daemon status
+
+  localhost% gridlabd --daemon status
+
+To start the daemon using a local configuration file
+
+  localhost% gridlabd --daemon -f gridlabd.cnf start
+
+== See also ==
+
+* [[remote]]
