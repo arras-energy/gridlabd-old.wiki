@@ -42,4 +42,7 @@ Subsequent gridlabd commands will use the local installation instead of the dock
 To get a list of available and active docker images:
 ~~~
 localhost% gridlabd --docker status
+REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
+gridlabd/slac-master   latest              398e452f9a01        2 days ago          1.56GB
+gridlabd               latest              398e452f9a01        2 days ago          1.56GB
 ~~~
