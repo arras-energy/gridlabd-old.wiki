@@ -1,0 +1,13 @@
+JSON output format
+
+== Synopsis ==
+
+  hostname% gridlabd [options] input.glm -o output.json
+  hostname% curl http://localhost:6267/json/output.json
+
+== Description ==
+
+The file extension <tt>.json</tt>` is now supported for output only. The <tt>-o filename.json</tt> command line option and the server <tt>/json/filename.json</tt> HTTP query are supported.
+
+Note that the loader does not support JSON input at this time.
+
