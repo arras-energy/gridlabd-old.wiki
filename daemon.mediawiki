@@ -4,10 +4,10 @@ __NOTOC__
 
 == Synopsis ==
 
-  localhost% gridlabd --daemon [-f filename] command
+  localhost% gridlabd --daemon command [options] 
 
-* ''filename'' is the name of the configuration file
-* ''command'' is the daemon command
+* ''command'' is daemon command
+* ''options'' are the command options
 
 == Description ==
 
@@ -15,7 +15,11 @@ The --[[daemon]] command line option is used to control the gridlabd daemon.  Th
 
 The daemon recognizes the standard daemon commands: <TT>start</TT>, <TT>stop</TT>, <TT>restart</TT>, and <TT>status</TT>.  
 
-The <TT>-f <I>filename</I></TT> option can used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
+* `-f|--configfile filename` is used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
+* `-h|--help` is used to get a list of available commands.
+* `-j|--jail` is used to isolate the daemon in the work directory.
+* `-p|--port` is used to override the default port number (usually 6266).
+* `-w|--wait` is used to force the daemon to wait for it to stop before exiting.  This is important when using dockers to keep the instance alive while serving requests.
 
 === Configuration ===
 
@@ -30,10 +34,10 @@ where ''name'' is the name of the parameter and ''value'' is the value you wish 
 Valid parameter names and their defaults are as follows
 
   # default gridlabd daemon configuration
-  log=/usr/local/var/gridlabd-log
-  pid=/usr/local/var/gridlabd-pid
-  workdir=/
-  user=gridlabd.gridlabd
+  log=/usr/local/var/gridlabd/gridlabd-log
+  pid=/usr/local/var/gridlabd/gridlabd-pid
+  workdir=/usr/local/var/gridlabd
+  user=gridlabd
   output=
   verbose=
   error=
@@ -42,7 +46,8 @@ Valid parameter names and their defaults are as follows
   profile=
   progress=
   maxbacklog=4
-  clientmask=0.0.0.0
+  clientmask=127.0.0.1
+  listen=127.0.0.1
   port=6266
   umask=0
   keepalive=1
@@ -53,7 +58,7 @@ The name are defined as follows
 * ''log'': the location of the log file
 * ''pid'': the location of the pid file
 * ''workdir'': the default working directory
-* ''user'': the user and group under which the daemon run remote commands
+* ''user'': the user name under which the daemon run remote commands (empty is the user that start the daemon)
 * ''output'': the output stream file for commands (empty sends output to client)
 * ''verbose'': the verbose stream file for commands (empty sends output to client)
 * ''error'': the error stream file for commands (empty sends output to client)
@@ -63,6 +68,7 @@ The name are defined as follows
 * ''progress'': the process stream file for commands (empty sends output to client)
 * ''maxbacklog'': the maximum number of incoming remote commands that can wait 
 * ''clientmask'': the IP address mask for allowed incoming remote commands
+* ''listen'': the IP address to listen for connections on; use `127.0.0.1` for localhost only, `0.0.0.0` for any
 * ''port'': the TCP port on which the daemon listens for incoming remote commands
 * ''umask'': the file access mask for output during remote commands
 * ''keepalive'': the frequency with which output is sent to the remote client to ensure the connection stays open
