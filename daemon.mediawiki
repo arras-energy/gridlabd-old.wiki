@@ -17,9 +17,9 @@ The daemon recognizes the standard daemon commands: <TT>start</TT>, <TT>stop</TT
 
 * `-f|--configfile filename` is used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
 * `-h|--help` is used to get a list of available commands.
-* `-j|--jail` is used to isolate the daemon in the work directory.
-* `-p|--port` is used to override the default port number (usually 6266).
-* `-w|--wait` is used to force the daemon to wait for it to stop before exiting.  This is important when using dockers to keep the instance alive while serving requests.
+* `-j|--jail` is used to isolate the daemon in the work directory (`start` only)
+* `-p|--port` is used to override the default port number (usually 6266, `start` only).
+* `-w|--wait` is used to force the daemon to wait for it to stop before exiting (`start` only).  This is important when using dockers to keep the instance alive while serving requests.
 
 === Configuration ===
 
