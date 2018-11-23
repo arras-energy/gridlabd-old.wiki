@@ -108,7 +108,7 @@ To get the daemon status
 
 To start the daemon using a local configuration file
 
-  localhost% gridlabd --daemon -f gridlabd.cnf start
+  localhost% gridlabd --daemon start -f gridlabd.cnf
 
 == See also ==
 
