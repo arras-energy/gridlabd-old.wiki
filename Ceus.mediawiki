@@ -2,14 +2,14 @@
 
   class ceus {
     method filename;
-    double floor_area[ksf];
+    double floor_area[sf];
     method composition;
     object weather;
-    complex total_power_A[kVA];
-    complex total_power_B[kVA];
-    complex total_power_C[kVA];
-    double total_real_power[kW];
-    double total_reactive_power[kVAR];
+    complex total_power_A[VA];
+    complex total_power_B[VA];
+    complex total_power_C[VA];
+    double total_real_power[W];
+    double total_reactive_power[VAR];
   }
   object ceus {
     filename "<ceusfile>";
