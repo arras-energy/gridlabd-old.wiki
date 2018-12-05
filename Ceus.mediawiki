@@ -1,0 +1,48 @@
+== Synopsis ==
+
+  class ceus {
+    method filename;
+    double floor_area[ksf];
+    method composition;
+    object weather;
+    complex total_power_A[kVA];
+    complex total_power_B[kVA];
+    complex total_power_C[kVA];
+    double total_real_power[kW];
+    double total_reactive_power[kVAR];
+  }
+  object ceus {
+    filename "<ceusfile>";
+    floor_area <area>;
+    weather <name>;
+    composition "<enduse>:{Zr:<zp>;Ir:<ir>;Pr:<pr>;Zi:<zi>;Ii:<ii>;Pi:<pi>;Area=<fraction>;Tn:<temp>;Tb:<temp>;Tm:<temp>;Ts:<slope>}";
+  }
+
+== Description ==
+
+The CEUS commercial building load model is based on the commercial energy use data collected by Itron for the California Energy Commission.
+
+The parent object of a building must be a '''powerflow meter''' object.  In the absence of a suitable parent object, the building will use the global variables '''default_nominal_voltage_A''', '''default_nominal_voltage_B''', '''default_nominal_voltage_C''' and '''default_nominal_voltage''' to determine the voltage.  The solver will update the meter's power demand value when the load changes.
+
+The CEUS data file is loaded when the ''filename'' is specified.  Each file is loaded only once and referenced by each building that uses it.  The loads in the data 
+
+The load composition determines how much power is consumed by each end-use specified in the CEUS data file. The real and reactive fractions are given by the following terms
+* ''Zr'': the real constant impedance fraction
+* ''Ir'': the real constant current fraction
+* ''Pr'': the real constant power fraction
+* ''Zi'': the reactive constant impedance fraction
+* ''Ii'': the reactive constant current fraction
+* ''Pi'': the reactive constant power fraction
+In general the sum the real power fractions should be 1.0 and the sum of the reactive power fractions should be less of 0.1.
+
+The ''Area'' term of the fraction of the ''floor_area'' affected by the enduse specified.
+
+The ''Tn'', ''Tb'' and ''Tm'' terms specify the weather sensitivity, as follows:
+* ''Tn'': the nominal temperature, i.e., the temperature at which the load is the nominal value given in the CEUS data file.
+* ''Tb'': the balance temperature, i.e., the temperature at which the load is zero.
+* ''Tm'': the minimum/maximum temperature, i.e., the temperature at which the load is peak.
+* ''Ts'': the temperature sensitivity given in units per degF.
+
+== See also ==
+
+* [https://www.energy.ca.gov/ceus]
