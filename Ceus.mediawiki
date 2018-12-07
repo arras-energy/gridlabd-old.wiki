@@ -1,5 +1,19 @@
+__NOTOC__
 == Synopsis ==
 
+  module commercial {
+    default_nominal_voltage 240;
+    default_nominal_voltage_A 240+0d;
+    default_nominal_voltage_B 240+120d;
+    default_nominal_voltage_C 240-120d;
+    default_weekday_code "WEEKDAY";
+    default_saturday_code "SATURDAY";
+    default_sunday_code "SUNDAY";
+    default_holiday_code "HOLIDAY";
+    default_month_heading "Month";
+    default_daytype_heading "Daytype";
+    default_hour_heading "Hour";
+  }
   class ceus {
     method filename;
     double floor_area[sf];
@@ -15,12 +29,12 @@
     filename "<ceusfile>";
     floor_area <area>;
     weather <name>;
-    composition "<enduse>:{Zr:<zp>;Ir:<ir>;Pr:<pr>;Zi:<zi>;Ii:<ii>;Pi:<pi>;Area=<fraction>;Tn:<temp>;Tb:<temp>;Tm:<temp>;Ts:<slope>;E<n>:<eta>}";
+    composition "<enduse>:{Zr:<zp>;Ir:<ir>;Pr:<pr>;Zi:<zi>;Ii:<ii>;Pi:<pi>;Area=<fraction>;Tn:<temp>;Tb:<temp>;Tm:<temp>;Ts:<slope>;E<n>:<eta>;S=<slope>}";
   }
 
 == Description ==
 
-The CEUS commercial building load model is based on the commercial energy use data collected by Itron for the California Energy Commission.
+The CEUS commercial building load model is based on the commercial energy use data collected by Itron for the California Energy Commission. The prepared data files are available from the GitHub repository https://github.com/dchassin/ceus_data in the '''csv''' folder.
 
 The parent object of a building must be a '''powerflow meter''' object.  In the absence of a suitable parent object, the building will use the global variables '''default_nominal_voltage_A''', '''default_nominal_voltage_B''', '''default_nominal_voltage_C''' and '''default_nominal_voltage''' to determine the voltage.  The solver will update the meter's power demand value when the load changes.
 
@@ -52,6 +66,33 @@ The ''E&lt;number>'' terms specify the price elasticities, as follows:
 
 The parent ''meter'' object provides the ''price'' and ''price_base'' values used to compute the elasticities. Substitution elasticities are symmetric, i.e., the load is reduced in the current hour and increased by the same amount in the future hour.
 
+The ''S'' term specifies the solar irradiance sensitivity in units of W/(W/sf).
+
+== Example ==
+
+The following implements a 10,000 sf office building in California forecasting climate zone 1 with 90% constant impedance at unity power factor, and 10% constant power at power factor ~0.89:
+
+  object ceus {
+    filename "FCZ01_SOFF.csv";
+    floor_area 10 ksf;
+    composition "Heating:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Cooling:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Ventilation:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Water_Heating:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Refrigeration:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Exterior_Lighting:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Interior_Lighting:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Office_Equipment:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Miscellaneous:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Process:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Motors:{ZR:0.9;PR:0.1;PI:0.01}";
+    composition "Air_Compressors:{ZR:0.9;PR:0.1;PI:0.01}";
+  }
+== Caveats ==
+
+The temperature, price, and solar sensitivity are not implemented yet.  
+
 == See also ==
 
 * [https://www.energy.ca.gov/ceus]
+* [https://github.com/dchassin/ceus_data]
