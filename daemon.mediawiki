@@ -7,7 +7,7 @@ __NOTOC__
   localhost% gridlabd --daemon command [options] 
 
 * ''command'' is daemon command
-* ''options'' are the command options
+* ''options'' are the GridLAB-D command options
 
 == Description ==
 
