@@ -33,7 +33,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[pole_configuration]]
 
 # New Capabilities
-* [[daemon]] command line option
-* [[remote]] command line option
+* --[[daemon]] and --[[remote]] command line options
+* --[[gdb]] and --[[lldb]] command line options
 * [[ISO8601]] date format
 * [[json]] dump format 
