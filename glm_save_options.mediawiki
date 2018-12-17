@@ -23,7 +23,7 @@ This causes GridLAB-D to output the GLM files using the legacy structure from ol
 
 === NOINTERNALS ===
 
-This causes the GLM to omit information only useful to the internal operations of GridLAB-D.  Some header information is omitted.
+This causes the GLM to omit information only useful to the internal operations of GridLAB-D.  Some header information is omitted. Objects without proper names are given pseudonyms that conform to the internal object naming convention, i.e., <tt>class:id</tt>.
 
 === NOGLOBALS ===
 
