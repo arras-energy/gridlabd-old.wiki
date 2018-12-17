@@ -6,12 +6,12 @@ __NOTOC__
 Command line usage:
   host% gridlabd [--define|-D] gld_save_options=LEGACY ...
   host% gridlabd [--define|-D] gld_save_options=MINIMAL ...
-  host% gridlabd [--define|-D] gld_save_options=[NOINTERNALS|NOGLOBALS|NOMACROS] ...
+  host% gridlabd [--define|-D] gld_save_options=[NODEFAULTS|NOINTERNALS|NOGLOBALS|NOMACROS] ...
 
 GLM usage:
   #set glm_save_options=LEGACY
   #set glm_save_options=MINIMAL
-  #set glm_save_options=[NOINTERNALS|NOGLOBALS|NOGLOBALS]
+  #set glm_save_options=[NODEFAULTS|NOINTERNALS|NOGLOBALS|NOGLOBALS]
 
 == Description ==
 
@@ -32,3 +32,7 @@ This causes the GLM file to omit all global variable values.
 === NOMACROS ===
 
 This causes the GLM file to avoid use of the macros.
+
+=== NODEFAULTS ===
+
+This causes the GLM file to avoid use default values.
