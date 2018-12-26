@@ -1,0 +1,73 @@
+__NOTOC__
+
+[[python]] -- python module
+
+== Synopsis ==
+
+Python:
+  >>> import gridlabd
+  >>> gridlabd.command(argument)
+  >>> gridlabd.start(mode)
+  >>> gridlabd.wait()
+  >>> gridlabd.cancel()
+  >>> gridlabd.pause()
+  >>> gridlabd.pauseat(datetime)
+  >>> gridlabd.resume()
+  >>> gridlabd.get_global(name)
+  >>> gridlabd.set_global(name,value)
+  >>> gridlabd.get_value(name,property)
+  >>> gridlabd.set_value(name,property,value)
+
+== Description ==
+
+The [[gridlabd]] [[python]] module loads an instance of gridlabd into the current instances of python.  Only one instance may be loaded per instance of python.
+
+== Methods ==
+
+The module support methods to setup, access and control the simulation.
+
+=== command(argument) ===
+
+The <tt>command</tt> method sends a command line argument to the gridlabd instance.  Command line arguments are processed in the order they are received when the <tt>start</tt> method is called.
+
+=== start(mode) ===
+
+The <tt>start</tt> method processes the command line arguments, initializes the simulation, and start running the clock.
+
+=== gridlabd.wait() ===
+
+The <tt>wait</tt> method waits for the running simulation to stop.
+
+=== gridlabd.cancel() ===
+
+The <tt>cancel</tt> method cancels the current simulation.
+
+=== gridlabd.pause() ===
+
+The <tt>pause</tt> method immediately pauses the simulation.
+
+=== gridlabd.pauseat(datetime) ===
+
+The <tt>pauseat</tt> method pauses the simulation at the specified <tt>datetime</tt>. If the simulation is already paused at an earlier, it resumes automatically until the specified <tt>datetime</tt> is reached.
+
+=== gridlabd.resume() ===
+
+The simulation is resumed with no specified stop time.
+
+=== gridlabd.get_global(name) ===
+
+Get the global variable <tt>name</tt>. The value will be a string formatted by GridLAB-D.
+
+=== gridlabd.set_global(name,value) ===
+
+Set the global variable <tt>name</tt> to <tt>value</tt>. The value must be a string that can be interpreted by GridLAB-D.
+
+=== gridlabd.get_value(name,property) ===
+
+Get the value of the property of an object. The value will be a string formatted by GridLAB-D.
+
+=== gridlabd.set_value(name,property,value) ===
+
+Set the value of the property of an object. The value must be a string that can be interpreted by GridLAB-D.
+
+== See also ==
