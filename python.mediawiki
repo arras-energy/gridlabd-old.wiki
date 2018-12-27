@@ -34,9 +34,9 @@ The <tt>command</tt> method sends a command line argument to the gridlabd instan
 === start(mode) ===
 
 The <tt>start</tt> method processes the command line arguments, initializes the simulation, and start running the clock. Valid modes are 
-* `thread`: The simulation starts immediately as a separate thread. The call returns immediately.
-* `pause`: The simulation is initialized as a separate thread but does not start. The call returns immediately.
-* `wait`: The simulation starts in the same thread. The call does not return until the simulation is done.
+* <tt>thread</tt>: The simulation starts immediately as a separate thread. The call returns immediately.
+* <tt>pause</tt>: The simulation is initialized as a separate thread but does not start. The call returns immediately.
+* <tt>wait</tt>: The simulation starts in the same thread. The call does not return until the simulation is done.
 
 === gridlabd.wait() ===
 
