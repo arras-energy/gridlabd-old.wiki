@@ -21,7 +21,7 @@ Python:
 
 == Description ==
 
-The [[gridlabd]] [[python]] module loads an instance of gridlabd into the current instances of python.  Only one instance may be loaded per instance of python.
+The [[gridlabd]] [[python]] module loads an instance of gridlabd into the current instance of python.  Only one instance may be loaded per instance of python.
 
 == Methods ==
 
