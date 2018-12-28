@@ -13,14 +13,21 @@ Python:
   >>> gridlabd.pause()
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
+  >>> gridlabd.load_module(name) #TODO
+  >>> gridlabd.create_global(name,definition) #TODO
+  >>> gridlabd.create_class(name,definition) #TODO
+  >>> gridlabd.create_object(name,definition) #TODO
+  >>> gridlabd.create_transform(name,definition) #TODO
+  >>> gridlabd.create_schedule(name,definition) #TODO
+  >>> gridlabd.load(filename) #TODO
+  >>> gridlabd.save(filename)
   >>> gridlabd.get(item)
   >>> gridlabd.get_class(name)
   >>> gridlabd.get_object(name)
   >>> gridlabd.get_global(name)
-  >>> gridlabd.set_global(name,value)
   >>> gridlabd.get_value(name,property)
+  >>> gridlabd.set_global(name,value)
   >>> gridlabd.set_value(name,property,value)
-  >>> gridlabd.save(filename)
 
 == Description ==
 
