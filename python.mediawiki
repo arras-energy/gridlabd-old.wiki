@@ -13,6 +13,9 @@ Python:
   >>> gridlabd.pause()
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
+  >>> gridlabd.get(item)
+  >>> gridlabd.get_class(name)
+  >>> gridlabd.get_object(name)
   >>> gridlabd.get_global(name)
   >>> gridlabd.set_global(name,value)
   >>> gridlabd.get_value(name,property)
@@ -57,6 +60,18 @@ The <tt>pauseat</tt> method pauses the simulation at the specified <tt>datetime<
 === gridlabd.resume() ===
 
 The simulation is resumed with no specified stop time.
+
+=== gridlabd.get(item) ===
+
+Gets a list of items, where item is one of <tt>globals</tt>, <tt>modules</tt>, <tt>classes</tt>, or <tt>objects</tt>.
+
+=== gridlabd.get_class(name) ===
+
+Gets a description of the class named.
+
+=== gridlabd.get_object(name) ===
+
+Gets a description of the object named.
 
 === gridlabd.get_global(name) ===
 
