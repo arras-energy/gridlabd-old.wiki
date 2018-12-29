@@ -4,7 +4,7 @@ __NOTOC__
 
 == Synopsis ==
 
-Python:
+Python 3.6 or greater:
   >>> import gridlabd
   >>> gridlabd.command(argument)
   >>> gridlabd.start(mode)
@@ -13,13 +13,14 @@ Python:
   >>> gridlabd.pause()
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
-  >>> gridlabd.load_module(name) #TODO
-  >>> gridlabd.create_global(name,definition) #TODO
+  >>> gridlabd.load_module(name)
+  >>> gridlabd.load(filename)
+  >>> gridlabd.create_global(name,definition)
   >>> gridlabd.create_class(name,definition) #TODO
   >>> gridlabd.create_object(name,definition) #TODO
   >>> gridlabd.create_transform(name,definition) #TODO
   >>> gridlabd.create_schedule(name,definition) #TODO
-  >>> gridlabd.load(filename) #TODO
+  >>> gridlabd.load(filename)
   >>> gridlabd.save(filename)
   >>> gridlabd.get(item)
   >>> gridlabd.get_class(name)
@@ -28,6 +29,9 @@ Python:
   >>> gridlabd.get_value(name,property)
   >>> gridlabd.set_global(name,value)
   >>> gridlabd.set_value(name,property,value)
+  >>> gridlabd.convert_unit(string,to)
+  >>> gridlabd.convert_unit(real,from,to)
+  >>> gridlabd.convert_unit(complex,from,to) # TODO
 
 == Description ==
 
