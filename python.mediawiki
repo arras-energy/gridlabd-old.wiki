@@ -35,7 +35,7 @@ Python 3.6 or greater:
 
 == Description ==
 
-The [[python]] module `gridlabd` loads an instance of GridLAB-D into the current instance of python.  Only one instance may be loaded per instance of python.
+The [[python]] module <tt>gridlabd</tt> loads an instance of GridLAB-D into the current instance of python.  Only one instance may be loaded per instance of python.
 
 == Methods ==
 
