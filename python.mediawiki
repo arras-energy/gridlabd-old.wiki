@@ -97,6 +97,39 @@ Set the value of the property of an object. The value must be a string that can 
 
 === gridlabd.save(file) ===
 
-Saves the full model to the file.  The currently supported formats are `.glm`, `.xml`, and `.json`.  For GLM files, the save content is controlled by the [[glm_save_options]] global variable.
+Saves the full model to the file.  The currently supported formats are <tt>.glm</tt>, <tt>.xml</tt>, and <tt>.json</tt>.  For GLM files, the save content is controlled by the [[glm_save_options]] global variable.
+
+== Example ==
+
+The following model is <tt>test.glm</tt>:
+
+  clock {
+  	starttime '2018-01-01 00:00:00';
+  	stoptime '2019-01-01 00:00:00';
+  }
+  class test {
+  	randomvar x[MW];
+  }
+  object test {
+  	name "my_test";
+  	x "type:lognormal(0,1); refresh:1h";
+  }
+
+The following example runs the model in Python:
+
+  host% python3
+  Python 3.7.1 (default, Nov 28 2018, 11:51:54) 
+  [Clang 10.0.0 (clang-1000.11.45.5)] on darwin
+  Type "help", "copyright", "credits" or "license" for more information.
+  >>> import gridlabd
+  >>> gridlabd.load('test.glm')
+  1
+  >>> gridlabd.start('wait')
+  0
+  >>> gridlabd.get_clock('clock')
+  '2019-01-01 00:00:00 UTC'
+  >>> gridlabd.get_value('my_test','x')
+  '0.286047 MW'
+  >>> quit()
 
 == See also ==
