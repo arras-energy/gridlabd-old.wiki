@@ -6,6 +6,12 @@ __NOTOC__
 
 Python 3.6 or greater:
   >>> import gridlabd
+  >>> gridlabd.title()
+  >>> gridlabd.copyright()
+  >>> gridlabd.credits()
+  >>> gridlabd.license()
+Simulation control:
+  >>> gridlabd.reset() # TODO
   >>> gridlabd.command(argument)
   >>> gridlabd.start(mode)
   >>> gridlabd.wait()
@@ -13,17 +19,22 @@ Python 3.6 or greater:
   >>> gridlabd.pause()
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
+Model control:
   >>> gridlabd.add(block,data)
   >>> gridlabd.load(filename)
-  >>> gridlabd.load(filename)
   >>> gridlabd.save(filename)
+Gets:
   >>> gridlabd.get(item)
   >>> gridlabd.get_class(name)
   >>> gridlabd.get_object(name)
   >>> gridlabd.get_global(name)
   >>> gridlabd.get_value(name,property)
+  >>> gridlabd.get_transform(name) # TODO
+  >>> gridlabd.get_schedule(name)
+Sets:
   >>> gridlabd.set_global(name,value)
   >>> gridlabd.set_value(name,property,value)
+Units:
   >>> gridlabd.convert_unit(string,to)
   >>> gridlabd.convert_unit(real,from,to)
   >>> gridlabd.convert_unit(complex,from,to) # TODO
