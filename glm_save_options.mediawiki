@@ -11,7 +11,7 @@ Command line usage:
 GLM usage:
   #set glm_save_options=LEGACY
   #set glm_save_options=MINIMAL
-  #set glm_save_options=[NODEFAULTS|NOINTERNALS|NOGLOBALS|NOGLOBALS]
+  #set glm_save_options=[NODEFAULTS|NOINTERNALS|NOGLOBALS|NOMACROS]
 
 == Description ==
 
