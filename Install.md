@@ -68,7 +68,7 @@ Documentation of local projects can be found on this project's wiki (https://cod
 
 The following is the basic procedure for installing GridLAB-D from this GitHub project.
 
-1. Brew
+1. Installing brew (Mac OSX)
 ~~~
 % ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 % brew doctor
@@ -76,6 +76,8 @@ The following is the basic procedure for installing GridLAB-D from this GitHub p
 (some older versions of MacOS may require you to use `sudo brew doctor`)
 
 2. Build tools:
+Use `brew` on MacOSX, or the appropriate package manager on Linux (e.g., `yum`, `apt-get`).
+
 ~~~
 % brew install autoconf
 % brew install automake
