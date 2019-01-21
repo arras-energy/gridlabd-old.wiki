@@ -1,18 +1,48 @@
 The repository is only for building and installing GridLAB-D from source.  The 
 installers for released versions are available at http://sourceforge.net/projects/gridlab-d/files/.
 
-# Installing from source
+# Downloading and installing from the source repository
 
-Download the source code, build, install and validate (you will need autotools)
+The development and master release source code can be downloaded from the GitHub project https://github.com/dchassin/gridlabd.  You can install to the system folders, in which case all users will have access to the install, the user folders in which case only the current user will have access to the install, or to a working folder, which is typical for development installations.
+
+## Downloading the source
+
 ```
   host% git clone https://github.com/dchassin/gridlabd source
+```
+
+## Install to the system folders
+
+```
+  host% cd source
+  host% autoreconf -isf
+  host% ./configure --enable-silent-rules --prefix=/usr/local 'CXXFLAGS=-w' 'CFLAGS=-w'
+  host% make install
+  host% export PATH=/usr/local/bin:$PATH
+```
+
+## Install to the user folders
+
+```
+  host% cd source
+  host% autoreconf -isf
+  host% ./configure --enable-silent-rules --prefix=$HOME 'CXXFLAGS=-w' 'CFLAGS=-w'
+  host% make install
+  host% export PATH=$HOME/bin:$PATH
+```
+
+## Install to a working folder
+
+```
   host% cd source
   host% autoreconf -isf
   host% ./configure --enable-silent-rules --prefix=$PWD/install 'CXXFLAGS=-w' 'CFLAGS=-w'
   host% make install
-  host% export PATH=~/bin:$PATH
-  host% gridlabd --validate
+  host% export PATH=$PWD/install/bin:$PATH
 ```
+
+## Validating the installation
+  host% gridlabd --validate
 
 # Using docker
 
