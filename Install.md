@@ -1,5 +1,5 @@
-The repository is only for building and installing GridLAB-D from source.  The 
-installers for released versions are available at http://sourceforge.net/projects/gridlab-d/files/.
+The repository is only for building and installing the current version of GridLAB-D from source.  The 
+installers for previously released versions are available at http://sourceforge.net/projects/gridlab-d/files/.
 
 # Downloading and installing from the source repository
 
