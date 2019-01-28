@@ -15,11 +15,11 @@ The --[[daemon]] command line option is used to control the gridlabd daemon.  Th
 
 The daemon recognizes the standard daemon commands: <TT>start</TT>, <TT>stop</TT>, <TT>restart</TT>, and <TT>status</TT>.  
 
-* `-f|--configfile filename` is used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
-* `-h|--help` is used to get a list of available commands.
-* `-j|--jail` is used to isolate the daemon in the work directory (`start` only)
-* `-p|--port` is used to override the default port number (usually 6266, `start` only).
-* `-w|--wait` is used to force the daemon to wait for it to stop before exiting (`start` only).  This is important when using dockers to keep the instance alive while serving requests.
+* <TT>-f|--configfile filename</TT> is used to specify a configuration file other than the standard one located at <TT>/usr/local/etc/gridlabd.cnf</TT>.
+* <TT>-h|--help</TT> is used to get a list of available commands.
+* <TT>-j|--jail</TT> is used to isolate the daemon in the work directory (<TT>start</TT> only)
+* <TT>-p|--port</TT> is used to override the default port number (usually 6266, <TT>start</TT> only).
+* <TT>-w|--wait</TT> is used to force the daemon to wait for it to stop before exiting (<TT>start</TT> only).  This is important when using dockers to keep the instance alive while serving requests.
 
 === Configuration ===
 
@@ -34,10 +34,10 @@ where ''name'' is the name of the parameter and ''value'' is the value you wish 
 Valid parameter names and their defaults are as follows
 
   # default gridlabd daemon configuration
-  log=/usr/local/var/gridlabd/gridlabd-log
-  pid=/usr/local/var/gridlabd/gridlabd-pid
-  workdir=/usr/local/var/gridlabd
-  user=gridlabd
+  log=/usr/local/var/gridlabd-log
+  pid=/usr/local/var/gridlabd-pid
+  workdir=/
+  user=
   output=
   verbose=
   error=
@@ -46,8 +46,7 @@ Valid parameter names and their defaults are as follows
   profile=
   progress=
   maxbacklog=4
-  clientmask=127.0.0.1
-  listen=127.0.0.1
+  clientmask=0.0.0.0
   port=6266
   umask=0
   keepalive=1
