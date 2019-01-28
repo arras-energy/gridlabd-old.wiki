@@ -1,16 +1,16 @@
 Objects can be assigned external event handlers using the <tt>on_*</tt> load method.  The following events may be handled: init, precommit, presync, sync, postsync, commit, finalize.  The syntax for implementing event handlers is
 
   object <object_name> {
-    on_init ''script'';
-    on_precommit ''script'';
-    on_presync ''script'';
-    on_sync ''script'';
-    on_postsync ''script'';
-    on_commit ''script'';
-    on_finalize ''script'';
+    on_init "filename.ext";
+    on_precommit "filename.ext";
+    on_presync "filename.ext";
+    on_sync "filename.ext";
+    on_postsync "filename.ext";
+    on_commit "filename.ext";
+    on_finalize "filename.ext";
   }
 
-where ''script'' is the shell command.
+where "filename.ext" is the shell command.
 
 == Shell environment ==
 
