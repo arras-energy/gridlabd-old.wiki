@@ -7,9 +7,15 @@ __NOTOC__
 Python 3.6 or greater:
   >>> import gridlabd
   >>> gridlabd.title()
+  >>> gridlabd.version()
   >>> gridlabd.copyright()
   >>> gridlabd.credits()
   >>> gridlabd.license()
+Output streams:
+  >>> gridlabd.output(message)
+  >>> gridlabd.debug(message)
+  >>> gridlabd.warning(message)
+  >>> gridlabd.error(message)
 Simulation control:
   >>> gridlabd.reset() # TODO
   >>> gridlabd.command(argument)
@@ -20,6 +26,7 @@ Simulation control:
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
 Model control:
+  >>> gridlabd.module(name)
   >>> gridlabd.add(block,data)
   >>> gridlabd.load(filename)
   >>> gridlabd.save(filename)
@@ -175,15 +182,15 @@ The following model is <tt>test.glm</tt>:
 The following is the file <tt>test.py</tt>:
 
   def on_init(t) :
-  	print("timestamp,x")
+  	gridlabd.output("timestamp,x")
   	return True
   
   def on_sync(t) :
-  	print("%s,%s"%(gridlabd.get_global("clock"),gridlabd.get_object("my_test")["x"]))
+  	gridlabd.output("%s,%s"%(gridlabd.get_global("clock"),gridlabd.get_object("my_test")["x"]))
   	return gridlabd.NEVER
   
   def commit(obj,t) :
-  	print("%s.commit(obj='%s',t=%d) ok" % (gridlabd.__name__,obj,t))
+  	gridlabd.debug("%s.commit(obj='%s',t=%d) ok" % (gridlabd.__name__,obj,t))
   	return gridlabd.NEVER
 
 The following example runs the model in Python:
@@ -198,31 +205,18 @@ The following example runs the model in Python:
   >>> gridlabd.start('wait')
   timestamp,x
   2018-01-01 00:00:00 UTC,0.825548
-  gridlabd.commit(obj='my_test',t=1514764800) ok
   2018-01-01 00:05:00 UTC,1.472663
-  gridlabd.commit(obj='my_test',t=1514765100) ok
   2018-01-01 00:10:00 UTC,0.654999
-  gridlabd.commit(obj='my_test',t=1514765400) ok
   2018-01-01 00:15:00 UTC,0.671511
-  gridlabd.commit(obj='my_test',t=1514765700) ok
   2018-01-01 00:20:00 UTC,0.576646
-  gridlabd.commit(obj='my_test',t=1514766000) ok
   2018-01-01 00:25:00 UTC,6.734517
-  gridlabd.commit(obj='my_test',t=1514766300) ok
   2018-01-01 00:30:00 UTC,1.034309
-  gridlabd.commit(obj='my_test',t=1514766600) ok
   2018-01-01 00:35:00 UTC,2.144641
-  gridlabd.commit(obj='my_test',t=1514766900) ok
   2018-01-01 00:40:00 UTC,8.558224
-  gridlabd.commit(obj='my_test',t=1514767200) ok
   2018-01-01 00:45:00 UTC,1.453279
-  gridlabd.commit(obj='my_test',t=1514767500) ok
   2018-01-01 00:50:00 UTC,0.251099
-  gridlabd.commit(obj='my_test',t=1514767800) ok
   2018-01-01 00:55:00 UTC,2.778129
-  gridlabd.commit(obj='my_test',t=1514768100) ok
   2018-01-01 01:00:00 UTC,0.603100
-  gridlabd.commit(obj='my_test',t=1514768400) ok
   4362511024
   >>> quit()
 
