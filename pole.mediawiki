@@ -16,6 +16,10 @@ __NOTOC__
 
 The pole failure model is described in [https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf]. 
 
+The pole degradation model is defined as the Model 2 with Weibull probabilistic distribution as advised in 
+
+[https://www.sciencedirect.com/science/article/pii/S0167473005000457].
+
 == Usage ==
 
 Generally, any node in a powerflow model can be upgraded to a pole by providing the [[weather]] and [[pole_configuration]] object references. 
