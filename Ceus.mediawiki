@@ -13,6 +13,12 @@ __NOTOC__
     default_month_heading "Month";
     default_daytype_heading "Daytype";
     default_hour_heading "Hour";
+    default_temperature_heating_balance 55.0 degF;
+    default_temperature_cooling_balance 70.0 degF;
+    default_temperature_heating_base 55.0 degF;
+    default_temperature_cooling_base 70.0 degF;
+    default_solargain_base 0.0 W/m^2;
+    default_price_base 0.0 $/MWh;
   }
   class ceus {
     method filename;
@@ -24,12 +30,17 @@ __NOTOC__
     complex total_power_C[VA];
     double total_real_power[W];
     double total_reactive_power[VAR];
-  }
-  object ceus {
-    filename "<ceusfile>";
-    floor_area <area>;
-    weather <name>;
-    composition "<enduse>:{Zr:<zp>;Ir:<ir>;Pr:<pr>;Zi:<zi>;Ii:<ii>;Pi:<pi>;Area=<fraction>;Tn:<temp>;Tb:<temp>;Tm:<temp>;Ts:<slope>;E<n>:<eta>;S=<slope>}";
+    object weather;
+    double temperature_heating_balance[degF];
+    double temperature_cooling_balance[degF];
+    double temperature_heating_base[degF];
+    double temperature_cooling_base[degF];
+    double temperature_heating_sensitivity[W/degF];
+    double solargain_base[W/m^2];
+    double solargain_sensitivity[m^2];
+    object tariff;
+    double price_base[$/MWh];
+    double price_sensitivity[W*MWh/$]; 
   }
 
 == Description ==
@@ -52,21 +63,20 @@ In general the sum the real power fractions should be 1.0 and the sum of the rea
 
 The ''Area'' term of the fraction of the ''floor_area'' affected by the enduse specified.
 
-The ''Tn'', ''Tb'' and ''Tm'' terms specify the weather sensitivity, as follows:
-* ''Tn'': the nominal temperature, i.e., the temperature at which the load is the nominal value given in the CEUS data file.
-* ''Tb'': the balance temperature, i.e., the temperature at which the load is zero.
-* ''Tm'': the minimum/maximum temperature, i.e., the temperature at which the load is peak.
-* ''Ts'': the temperature sensitivity given in units per degF.
+The ''weather'' object provides the current temperature, if given.  In the absence of a weather reference, no temperature sensitivity is applied to the load. The power impact of temperature changes are computed as follows:
 
-The ''weather'' object provides the current temperature, if given.  In the absence of a weather reference, no temperature sensitivity is applied to the load.
+  if ( temperature < temperature_heating_balance )
+      power = ( temperature - temperature_heating_base ) * temperature_heating_sensitivity
+  else if ( temperature > temperature_cooling_balance )
+      power = ( temperature - temperature_cooling_base ) * temperature_cooling_sensitivity
 
-The ''E&lt;number>'' terms specify the price elasticities, as follows:
-* ''E0'': the own-price elasticity
-* ''E&lt;hour>'': the substitution elasticity for a delay of ''hour'', up to 24 hours.
+Similarly, the ''weather'' is used to obtain the solar irradiance sensitivity impact on power, which is computed as follows:
 
-The parent ''meter'' object provides the ''price'' and ''price_base'' values used to compute the elasticities. Substitution elasticities are symmetric, i.e., the load is reduced in the current hour and increased by the same amount in the future hour.
+  power = ( solargain - solargain_base ) * solargain_sensitivity
 
-The ''S'' term specifies the solar irradiance sensitivity in units of W/(W/sf).
+The ''tariff'' object provides the ''price'' values used to compute the load sensitivity to price. The power impact of price changes is computed as follows:
+
+  power = ( price - price_base ) * price_sensitivity
 
 == Example ==
 
