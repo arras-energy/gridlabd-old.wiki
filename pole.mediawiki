@@ -16,9 +16,7 @@ __NOTOC__
 
 The pole failure model is described in [https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf]. 
 
-The pole degradation model is defined as the Model 2 with Weibull probabilistic distribution as advised in 
-
-[https://www.sciencedirect.com/science/article/pii/S0167473005000457].
+The pole reaches end of life status based on a degradation rate that is defined by minimum shell thickness of 2". Ref: [https://www.sciencedirect.com/science/article/pii/S0167473005000457].
 
 == Usage ==
 
