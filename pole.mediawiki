@@ -14,7 +14,7 @@ __NOTOC__
 
 == Description ==
 
-The pole failure model is described in [https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf]. 
+The pole failure model is described in [https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf]. 
 
 The pole degradation model is defined as the Model 2 with Weibull probabilistic distribution as advised in 
 
