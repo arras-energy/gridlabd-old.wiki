@@ -23,6 +23,7 @@ __NOTOC__
  	double top_diameter[in]; // diameter of pole at top
  	double fiber_strength[psi]; // pole structural strength
  	double repair_time[s]; // pole repair time
+ 	enumeration {NONE, CREOSOTE, PENTA, CCA} treatment_method; // pole treatment method
  }
 
 == Description ==
