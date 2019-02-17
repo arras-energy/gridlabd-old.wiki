@@ -10,6 +10,7 @@ __NOTOC__
  	object configuration; // configuration data
  	double equipment_area[sf]; // equipment cross sectional area
  	double equipment_height[ft]; // equipment height on pole
+ 	int32 install_year; // year pole was installed 
  }
 
 == Description ==
