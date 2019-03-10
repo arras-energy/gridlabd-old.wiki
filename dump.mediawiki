@@ -1,0 +1,8 @@
+[[dump]] -- Dump request directive
+
+=Synopsis=
+GLM:
+  dump <interval> <filename>;
+
+=Description=
+The [[dump]] directive causes the dump file <filename> to be generated at the <interval> times.
