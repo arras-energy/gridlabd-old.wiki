@@ -38,5 +38,6 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * --[[origin]] command line option
 * [[ISO8601]] date format
 * [[json]] dump format 
+* [[dump]] directive
 * [[glm_save_options]] global
 * [[python]] module
