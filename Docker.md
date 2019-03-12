@@ -42,3 +42,17 @@ gridlabd/slac-master   latest              398e452f9a01        2 days ago       
 gridlabd               latest              398e452f9a01        2 days ago          1.56GB
 ~~~
 If the repository `gridlabd` is listed, then gridlabd will use the docker instance instead of the current installed version.
+
+## Docker clean-up 
+
+To clean-up resources - images, containers, volumes, and networks - not associated with a container: 
+
+~~ 
+%host docker system prune 
+~~
+
+To remove any stopped containers and all unused images add a flag `-a` : 
+
+~~
+%host docker system prune -a
+~~
