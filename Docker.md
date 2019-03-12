@@ -47,12 +47,12 @@ If the repository `gridlabd` is listed, then gridlabd will use the docker instan
 
 To clean-up resources - images, containers, volumes, and networks - not associated with a container: 
 
-~~ 
+~~~
 %host docker system prune 
-~~
+~~~
 
 To remove any stopped containers and all unused images add a flag `-a` : 
 
-~~
+~~~
 %host docker system prune -a
-~~
+~~~
