@@ -43,7 +43,7 @@ gridlabd               latest              398e452f9a01        2 days ago       
 ~~~
 If the repository `gridlabd` is listed, then gridlabd will use the docker instance instead of the current installed version.
 
-## Docker clean-up 
+## Image clean-up 
 
 To clean-up resources - images, containers, volumes, and networks - not associated with a container: 
 
@@ -56,3 +56,19 @@ To remove any stopped containers and all unused images add a flag `-a` :
 ~~~
 host% docker system prune -a
 ~~~
+
+## Creating an image locally from a custom branch
+
+If you'd like to create an image locally instead of pulling from DockerHub with the default `master` branch. 
+1. Clone the `dchassin/gridlabd` repository locally and switch to the desired branch (ex `test_branch`). 
+2. Navigate to `utilities/docker/centos` 
+3. Edit `Makefile.conf` to define `GRIDLABD_IMG=gridlabd/test_branch`, change the tag to `GRIDLABD_TAG=test` and change any other options as desired. 
+4. Build the image manually by running: 
+~~~
+host% make build-gridlabd
+~~~
+Note, you may first need to run 
+~~~
+host% make clean 
+~~~
+5. Run the image as described above 
