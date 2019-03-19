@@ -220,4 +220,81 @@ The following example runs the model in Python:
   4362511024
   >>> quit()
 
+The following example records all house temperature when the model commit if performed:
+
+The model is `test_house.glm`:
+
+  module my_test;
+  clock {
+  	timezone "US/CA/San Francisco";
+  	starttime "2019-01-01 00:00:00";
+  	stoptime "2019-02-01 00:00:00";
+  }
+  module powerflow;
+  module residential;
+  object triplex_meter:..10 {
+  	nominal_voltage 120;
+  	phases AS;
+  	object house:..4 {
+  		heating_setpoint 68;
+  		cooling_setpoint 76;
+  		on_commit "python:my_test.record_house";
+  	};
+  }
+
+The module is `my_test.py`:
+
+  import os
+  
+  def find(criteria) :
+  	finder = criteria.split("=")
+  	if len(finder) < 2 :
+  		raise Exception("find(criteria='key=value'): criteria syntax error")
+  	objects = gridlabd.get("objects")
+  	result = []
+  	for name in objects :
+ 		item = gridlabd.get_object(name)
+  		if finder[0] in item and item[finder[0]] == finder[1] :
+  			if "name" in item.keys() :
+  				result.append(item["name"])
+   			else :
+  				result.append("%s:%s" % (item["class"],item["id"]))
+  	return result
+  
+  def on_init(t):
+  	houses = find("class=house")
+  	global recorder
+  	recorder = open("house.csv","w")
+  	recorder.write("name,datetime,temperature\n")
+  	return True
+  
+  def record_house(name,t) :
+  	global recorder
+  	if recorder :
+  		house = gridlabd.get_object(name)
+  		recorder.write("%s,%s,%s\n" % (house["name"],house["clock"],house["air_temperature"]))
+  	return True
+  
+  def on_term(t):
+  	recorder.close()
+
+The run script is `test_house.py`:
+
+  import gridlabd
+  gridlabd.command("test_house.glm")
+  gridlabd.start("wait")
+
+The first few lines of output are in `house.csv`:
+
+  name,datetime,temperature
+  house:49,2019-01-01 00:00:00 PST,+71.3573
+  house:48,2019-01-01 00:00:00 PST,+72.1508
+  house:47,2019-01-01 00:00:00 PST,+67.3659
+  house:46,2019-01-01 00:00:00 PST,+67.1166
+  house:44,2019-01-01 00:00:00 PST,+76.6451
+  house:43,2019-01-01 00:00:00 PST,+75.8254
+  house:42,2019-01-01 00:00:00 PST,+75.6871
+  house:41,2019-01-01 00:00:00 PST,+71.4308
+  house:39,2019-01-01 00:00:00 PST,+73.763
+
 == See also ==
