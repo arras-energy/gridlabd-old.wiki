@@ -20,6 +20,9 @@ The following examples set the property `z` to the value `-i`:
     complex z;
   }
   object example {
+    z "0-1i";
+  }
+  object example {
     z {real:0.0; imag;-1.0};
   }
   object example {
