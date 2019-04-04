@@ -57,30 +57,30 @@ A <tt>GLM</tt> file may load a Python module to implement event handlers.  The s
 The following module event handlers may be defined in the module.
 
   def on_init(t):
+      # add your code here
       return True # return False to fail initialization
   
   def on_precommit(t):
-      return gridlabd.NEVER # return a TIMESTAMP, or gridlabd.INVALID to fail
-  
-  def on_presync(t):
-      return gridlabd.NEVER # return a TIMESTAMP, or gridlabd.INVALID to fail
-  
-  def on_sync(t):
-      return gridlabd.NEVER # return a TIMESTAMP, or gridlabd.INVALID to fail
-  
-  def on_postsync(t):
-      return gridlabd.NEVER
+      # add your code here
+      return True # return False to fail initialization
   
   def on_commit(t):
-      return True # return False to fail
+      # add your code here
+      return gridlabd.NEVER # return an integer value of t or later to cause iteration
+                            # return an integer value less than t to stop simulation
   
   def on_term(t):
+      # add your code here
       return None
+
+The module hooks are called automatically when they are defined.  There is no need to specify them in the GLM file.
 
 In addition, objects may call individual event handlers by defining the handler as follows:
 
   def event_handler(obj,t):
-      return gridlabd.NEVER # return a TIMESTAMP, or gridlabd.INVALID to fail
+      # add your code here
+      return gridlabd.NEVER # return an integer value of t or later to cause iteration
+                            # return an integer value less than t to stop simulation
 
 The object hooks the event handler as follows:
 
