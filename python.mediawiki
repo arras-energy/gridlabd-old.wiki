@@ -55,7 +55,7 @@ A <tt>GLM</tt> file may load a Python module to implement event handlers.  The s
   module module_name;
 
 The following module event handlers may be defined in the module.
-
+  
   def on_init(t):
       # add your code here
       return True # return False to fail initialization
@@ -73,7 +73,7 @@ The following module event handlers may be defined in the module.
       # add your code here
       return None
 
-The module hooks are called automatically when they are defined.  There is no need to specify them in the GLM file.
+The module hooks are called automatically when they are defined.  There is no need to specify them in the GLM file. Note that there are no module hooks for sync events.
 
 In addition, objects may call individual event handlers by defining the handler as follows:
 
