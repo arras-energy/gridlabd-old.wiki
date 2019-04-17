@@ -3,6 +3,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 # How To
 * [[Install]]
 * [[Docker]]
+* [[CircleCI]]
 
 # GLM Language
 * [[Curl]] macro
