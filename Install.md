@@ -16,7 +16,7 @@ The development and master release source code can be downloaded from the GitHub
 ```
   host% cd source
   host% autoreconf -isf
-  host% ./configure --enable-silent-rules --prefix=/usr/local 'CXXFLAGS=-w' 'CFLAGS=-w'
+  host% ./configure
   host% make install
   host% export PATH=/usr/local/bin:$PATH
 ```
@@ -26,7 +26,7 @@ The development and master release source code can be downloaded from the GitHub
 ```
   host% cd source
   host% autoreconf -isf
-  host% ./configure --enable-silent-rules --prefix=$HOME 'CXXFLAGS=-w' 'CFLAGS=-w'
+  host% ./configure --prefix=$HOME
   host% make install
   host% export PATH=$HOME/bin:$PATH
 ```
@@ -36,7 +36,7 @@ The development and master release source code can be downloaded from the GitHub
 ```
   host% cd source
   host% autoreconf -isf
-  host% ./configure --enable-silent-rules --prefix=$PWD/install 'CXXFLAGS=-w' 'CFLAGS=-w'
+  host% ./configure --prefix=$PWD/install
   host% make install
   host% export PATH=$PWD/install/bin:$PATH
 ```
