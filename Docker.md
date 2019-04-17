@@ -72,3 +72,7 @@ Note, you may first need to run
 host% make clean 
 ~~~
 5. Run the image as described above 
+
+# Caveat 
+
+1. Docker has a known issue if your system goes to sleep while the daemon is running. After your system wakes up, containers may run a lot slower.  The only known solution at this time is to restart the docker daemon.
