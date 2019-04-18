@@ -1,3 +1,10 @@
 The [http://gridlab-d.shoutwiki.com/wiki/Script script] command now also supports the following events
 # on_precommit
 # on_commit
+
+==Example==
+
+GLM:
+
+ script on_precommit run_my_precommit;
+ script on_commit run_my_commit;
