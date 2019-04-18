@@ -1,0 +1,3 @@
+The [http://gridlab-d.shoutwiki.com/wiki/Script script] command now also supports the following events
+# on_precommit
+# on_commit
