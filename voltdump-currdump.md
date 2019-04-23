@@ -26,11 +26,15 @@ object currdump {
 ~~~
 
 New features added are: 
+~~~
 filemode
-- "w" writes file 
-- "a" appends to the end of file as voltdump with a new timestamp is generated
+~~~
+- `"w"` writes file 
+- `"a"` appends to the end of file as voltdump with a new timestamp is generated
 
+~~~
 interval 
+~~~
 - allows to set an interval at which the volt/curr dump should be appended with 
-- Note, use the filemode "a" to facilitate interval dump
+- Note, use the filemode `"a"` to facilitate interval dump
 
