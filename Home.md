@@ -43,5 +43,6 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[json output]] format 
 * [[json property]] format
 * [[dump]] directive
+* [[voltdump currdump]] options
 * [[glm_save_options]] global
 * [[python]] module
