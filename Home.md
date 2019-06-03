@@ -46,3 +46,4 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[voltdump currdump]] options
 * [[glm_save_options]] global
 * [[python]] module
+* [[ignore_errors]] global
