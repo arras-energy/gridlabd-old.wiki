@@ -36,6 +36,10 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[pole]]
 * [[pole_configuration]]
 
+# Transactive
+* [[Orderbook]]
+* [[Agent]]
+
 # New Capabilities
 * --[[daemon]] and --[[remote]] command line options
 * --[[gdb]], --[[lldb]], --[[valgrind]] command line options
