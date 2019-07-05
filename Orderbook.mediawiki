@@ -4,5 +4,5 @@ The [[orderbook]] Transactive Energy system is based on a true real-time market 
 
 Limit orders are used to inform the market of the availability of a resource to supply (sell) or consumer (buy) a specified quantity of service at a specified price for a specified duration.  
 
-Market orders are used to inform obtain from the market an immediate commitment of a resource to supply (sell) or consume (buy) at the best price possible at the present time.
+Market orders are used to obtain from the market an immediate commitment of supply resource (buy) or demand (sell) at the best price possible at the present time.
 
