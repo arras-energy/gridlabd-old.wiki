@@ -1,4 +1,5 @@
 JSON output format
+=== GLM TO JSON ===
 
 == Synopsis ==
 
@@ -11,3 +12,12 @@ The file extension <tt>.json</tt>` is now supported for output only. The <tt>-o 
 
 Note that the loader does not support JSON input at this time.
 
+=== JSON TO GLM === 
+
+== Synopsis == 
+
+  hostname% python3 gridlabd_src/python/jsonglm/json2glm.py -i input.json -o output.glm
+
+== Description == 
+
+The converter is capable of converting a given json file into a glm.
