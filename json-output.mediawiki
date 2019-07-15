@@ -1,5 +1,5 @@
 JSON output format
-=== GLM TO JSON ===
+= GLM TO JSON =
 
 == Synopsis ==
 
@@ -12,7 +12,7 @@ The file extension <tt>.json</tt>` is now supported for output only. The <tt>-o 
 
 Note that the loader does not support JSON input at this time.
 
-=== JSON TO GLM === 
+= JSON TO GLM =
 
 == Synopsis == 
 
