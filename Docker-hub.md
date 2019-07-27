@@ -11,7 +11,7 @@ The workflow for the master branch is as follows:
 The workflow for a project master is as follows:
 ~~~
 "master" -> [Merge] -> "master-{project}"
-"master-{project}" -> [Build] -> gridlabd/master-{project}:latest
-"master-{project}" -> [Tag] -> gridlabd/master-{project}:[0-9]+
-"master-{project}" -> [Tag] -> gridlabd/master-{project}:release-[0-9.]+
+"master-{project}" -> [Build] -> gridlabd/{project}-master:latest
+"master-{project}" -> [Tag] -> gridlabd/{project}-master:[0-9]+
+"master-{project}" -> [Tag] -> gridlabd/{project}-master:release-[0-9.]+
 ~~~
