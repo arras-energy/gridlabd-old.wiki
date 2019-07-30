@@ -9,6 +9,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Curl]] macro
 * [[Insert]] macro
 * [[Events]] handlers
+* [[On_exit]] macro
 
 # MySQL
 * [[Database]]
