@@ -8,6 +8,10 @@ When a house model is specified, the circuit specifications may be given using t
   circuit "maxamps: <<<MAXAMPS>>>; vmin: <<<VMIN>>>; vmax: <<<VMAX>>>; control: <<<POWER>>>"
 where <code><<<MAXAMPS>>></code> is the current trip setting, <code><<<VMIN>>></code> and <code><<<VMAX>>></code> as the lower and upper voltage control limits, and <code><<<POWER>>></code> is the power control setting.  If <code>maxamps</code> is omitted, the enduse trip current is used as the default.  If <code>vmin</code> is omitted, 0.95 pu.V is used as the default.  If <code>vmax</code> is omitted, 1.05 puV is used as the default. If <code>control</code> is omitted, the power controller is disabled.
 
+== Gas end-uses ==
+
+The `gas_enduses` property can be set to a | separated list of end-uses that should be considered as supplied by natural gas instead of electricity.  These end-uses will still generate internal heat gains, but they will not present a load on the circuit to which they are assigned
+
 == Messages ==
 
 After initialization, the <code>circuit</code> property accepts messages of the form
@@ -44,5 +48,4 @@ When a <code>CONTROL</code> message is received, the circuit power control refer
 == Controller Design ==
 
 The voltage control logic is implemented as follows.  When the load is constant power, the circuit line voltage factor is set to 1.0.  Otherwise if the constant current load is 0.0, then the voltage is Vf=(R-P)/I, otherwise the voltage is Vf=(I^2-4(P-R)Z}-I)^(0.5)/(2Z), where Z, I, and P are the constant impedance, current, and power components of the loads, respectively, in Watts; R is the reference power in Watts, and Vf is the reference voltage in Volts.
-
 
