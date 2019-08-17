@@ -10,6 +10,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Insert]] macro
 * [[Events]] handlers
 * [[On_exit]] macro
+* [[Filter]] syntax
 
 # MySQL
 * [[Database]]
