@@ -1,0 +1,13 @@
+The external filter syntax has changed to make it compatible with the syntax for internal filters and property references.  The syntax for all property that use filters is
+~~~
+filter example(z,1) = z/(z+1);
+object test {
+  name "source";
+  value 0.0;
+}
+object test {
+  name "destination";
+  value example(source:value);
+}
+~~~
+As a result of this change the syntax `value example(source.value)` is now interpreted as using the `value` member of the property `source` of the `destination` object instead of the `value` property of the `source` object.
