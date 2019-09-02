@@ -56,3 +56,4 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[ignore_errors]] global
 * [[Docker hub]] workflows
 * [[String]] property
+* [[Loader extensions]]
