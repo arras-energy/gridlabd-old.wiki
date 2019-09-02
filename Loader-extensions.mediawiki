@@ -1,0 +1,51 @@
+[[Loader extensions]] -- Add extensions to the GLM loader
+
+= Synopsis =
+
+GLM:
+  extension <name>;
+
+= Description =
+
+The GridLAB-D GLM loader can be extended at runtime using the <tt>extension</tt> directive.  This loads a runtime library by that name, which is called a ''loader extension module''.  The runtime library can be installed in the local working folder, or in one of the system library folders in <tt>LD_LIBRARY_PATH</tt> (on Linux) or <tt>DYLD_LIBRARY_PATH</tt> (on OSX).
+
+= Implementation =
+
+The following function must be exported by a loader extension module.  
+
+== int init(void) ==
+
+The initialization function is called when the loader extension module is first loaded into the system.  This gives the new loader extension the opportunity to prepare the module to receive call to the <tt>parser</tt> function.
+
+The return value is 0 on success, and non-zero on failure.  The non-zero record codes correspond to the gridlabd exit codes.
+
+=== Example ===
+
+  int init(void)
+  {
+    printf("initialization ok");
+    return 0;
+  }
+
+== int parser(const char *text) == 
+
+The GLM load will call parser whenever it encounters a top-level directive that is not recognized.  If the loader extension can parse the text, it must return the number of characters it recognizes.  Any partially recognized text can result in error messages if appropriate.
+
+If the loader extension cannot parse the text, it should not issue any errors or warning, and simply return 0. Negative returns values have an undefined affect on the GLM parser.
+
+=== Example ===
+  int parser(const char *text)
+  {
+    if ( strncmp(text,"hello",5) == 0 )
+    {
+      return 5;
+    }
+    else
+    {
+      return 0;
+    }
+  }
+
+= Issues =
+
+The current implementation does not provide a mechanism to call the loader extension when the GLM file(s) processing is complete.  It also does not provide a mechanism to call the loader extension when the simulation is complete and memory cleanup is necessary.
