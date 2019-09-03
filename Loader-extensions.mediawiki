@@ -1,4 +1,5 @@
-[[Loader extensions]] -- Add extensions to the GLM loader
+__NOTOC__
+[[Loader extensions]] -- Add GLM parser extensions to the GLM loader
 
 = Synopsis =
 
@@ -45,6 +46,18 @@ If the loader extension cannot parse the text, it should not issue any errors or
       return 0;
     }
   }
+
+== int term(int code) ==
+
+If exported, this function is called when a gridlabd main instance is terminated.
+
+== int on_init(TIMESTAMP t0) ==
+
+If exported, this function is called when a gridlabd main execution loop is started.
+
+== int on_term(TIMESTAMP tn) ==
+
+If exported, this function is called when a gridlabd main execution loop has ended.
 
 = Issues =
 
