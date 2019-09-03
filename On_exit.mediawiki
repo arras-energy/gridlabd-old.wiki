@@ -8,6 +8,8 @@
 
 When this macro is encountered, an exit handlers is added when the &lt;exitcode&gt; is encountered.  Exit handlers are run only when the simulation has completed all post simulation processing and is about to exit.  The exit process is suspended until the result of the exit handler(s) are obtained.
 
+When the value <tt>-1</tt> is used for the &lt;exitcode&gt;, any non-zero exit condition will trigger the exit handler.
+
 == Example ==
 
 The following example run a series of models with VARIABLE incremented for each run
