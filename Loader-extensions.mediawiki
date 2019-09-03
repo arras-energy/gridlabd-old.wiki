@@ -61,4 +61,4 @@ If exported, this function is called when a gridlabd main execution loop has end
 
 = Issues =
 
-The current implementation does not provide a mechanism to call the loader extension when the GLM file(s) processing is complete.  It also does not provide a mechanism to call the loader extension when the simulation is complete and memory cleanup is necessary.
+On many linux platforms, you must change the `LD_LIBRARY_PATH` environment variable to include the folder in which the `.so` file is placed.  If you are building the loader extension at runtime, then you will have to include the command `LD_LIBRARY_PATH=.:${LD_LIBRARY_PATH}` before in the environment in which gridlabd is started. Including this using `#setenv LD_LIBRARY_PATH=.:${LD_LIBRARY_PATH}` is not secure.
