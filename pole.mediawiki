@@ -11,6 +11,7 @@ __NOTOC__
  	double equipment_area[sf]; // equipment cross sectional area
  	double equipment_height[ft]; // equipment height on pole
  	int32 install_year; // year pole was installed 
+        double repair_time[h]; // pole repair time
  }
 
 == Description ==
