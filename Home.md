@@ -23,9 +23,11 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Read]]
 
 # Realtime mode
-* [[enter_realtime]]
-* [[realtime_metric]]
+* [[Enter_realtime]]
+* [[Realtime_metric]]
 
+# Assert
+* [[Assert]]
 # Residential
 * [[House]]
 * [[Rbsa]]
@@ -35,8 +37,8 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Ceus]]
 
 # Powerflow
-* [[pole]]
-* [[pole_configuration]]
+* [[Pole]]
+* [[Pole_configuration]]
 
 # Transactive
 * [[Orderbook]]
@@ -47,13 +49,13 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * --[[gdb]], --[[lldb]], --[[valgrind]] command line options
 * --[[origin]] command line option
 * [[ISO8601]] date format
-* [[json output]] format 
-* [[json property]] format
-* [[dump]] directive
-* [[voltdump currdump]] options
-* [[glm_save_options]] global
-* [[python]] module
-* [[ignore_errors]] global
+* [[Json output]] format 
+* [[Json property]] format
+* [[Dump]] directive
+* [[Voltdump currdump]] options
+* [[Glm_save_options]] global
+* [[Python]] module
+* [[Ignore_errors]] global
 * [[Docker hub]] workflows
 * [[String]] property
 * [[Loader extensions]]
