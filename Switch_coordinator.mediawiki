@@ -20,6 +20,10 @@ GLM:
 
 The [[switch_coordinator]] object implements a switch coordination scheme for up to 32 switches in the powerflow module.  Switches are connected to the coordinator using the "connect" parameter by listing the name of the switch that is to be connected.
 
+== connect ==
+
+Use this property to connect a switch object to the switch coordinate.  This property may be called up to 32 times to connect at most 32 switches.
+
 == armed ==
 
 The switch coordinator works by maintaining a list of "armed" switches which are subject to the next switch coordination status change. 
