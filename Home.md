@@ -28,6 +28,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 
 # Assert
 * [[Assert]]
+
 # Residential
 * [[House]]
 * [[Rbsa]]
@@ -39,6 +40,9 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 # Powerflow
 * [[Pole]]
 * [[Pole_configuration]]
+
+# Gismo
+* [[Switch_coordinator]]
 
 # Transactive
 * [[Orderbook]]
