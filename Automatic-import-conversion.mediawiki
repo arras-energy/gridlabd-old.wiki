@@ -15,7 +15,7 @@ When the converter is run, the file will be converted in place to a GLM file by 
 
 Converters use the following calling syntax:
 
-  host% python3 <ext>2glm.py -i <filename>.<ext> -o <filename>.glm
+  host% python3 ext2glm.py -i filename.ext -o filename.glm
 
 = See also =
 
