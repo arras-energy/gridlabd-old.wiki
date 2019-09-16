@@ -7,60 +7,43 @@ host% gridlabd --origin
 
 # Remarks
 
-The --[[origin]] command line option display information about the source code from which the currently install version of GridLAB-D is built.  The purpose of this option is to facilitate troubleshoot when a system has multiple installations with local changes. The information includes the following information collected at the time of the build
+The --[[origin]] command line option display information about the source code from which the currently install version of GridLAB-D is built.  The purpose of this option is to facilitate troubleshooting when a system has multiple installations with local changes. The information includes the following information collected at the time of the build
 - Output from the command `git -remote -v`
 - Output from the command `git log -n 1`
+- Output from the command `git status -s`
 - Output from the command `git diff`
 
 # Example
 
-The following is the output for a clean build of master
+The following is the output for a clean build of a branch
 ~~~
 host% gridlabd --origin
-origin	https://github.com/dchassin/gridlabd (fetch)
-origin	https://github.com/dchassin/gridlabd (push)
-upstream	https://github.com/gridlab-d/gridlab-d.git (fetch)
-upstream	https://github.com/gridlab-d/gridlab-d.git (push)
-commit 0547d2befe3feaa52a82adce8ccb9bd194d778e4
-Merge: a3942fdc a945619f
-Author: aivanova5 <Ivanova.alyona5@gmail.com>
-Date:   Wed Jan 23 10:10:37 2019 -0800
-
-    Merge pull request #32 from dchassin/dchassin/docker
-    
-    [MERGE WITH ISSUES] Deploy docker support
-
+# https://github.com/dchassin/gridlabd/commits/d2fca77b4985e28452e72e259ce6bf77d2d454b1
 ~~~
 
-The following example include diff output from local changes
+The following example includes diff output from local changes
 ~~~
-host% gridlabd --origin
-origin	https://github.com/dchassin/gridlabd (fetch)
-origin	https://github.com/dchassin/gridlabd (push)
-upstream	https://github.com/gridlab-d/gridlab-d.git (fetch)
-upstream	https://github.com/gridlab-d/gridlab-d.git (push)
-commit 550f83a916e22e191a3dc41fba7574d3da553e64
-Author: David P. Chassin <dchassin@slac.stanford.edu>
-Date:   Mon Dec 3 06:34:58 2018 -0800
-
-    Update mysql-setup.sql
-    
-    Reset password policy for mysql setup
- M utilities/docker/centos/gridlabd.sh
-?? utilities/docker/centos-mysql-apache-gridlabd/
-diff --git a/utilities/docker/centos/gridlabd.sh b/utilities/docker/centos/gridlabd.sh
-index dda98711..42023336 100644
---- a/utilities/docker/centos/gridlabd.sh
-+++ b/utilities/docker/centos/gridlabd.sh
-@@ -80,7 +80,7 @@ if [ -f customize -a ! -z "${ENABLE}" ]; then
- fi
- autoreconf -isf
- ./configure --enable-silent-rules --prefix=/usr/local --with-mysql=$MYSQLOPT 'CXXFLAGS=-w -O3' 'CFLAGS=-w -O3'
--make install
-+make -j8 install
+# https://github.com/dchassin/gridlabd/commits/ff655ab92b650b2373d02b44bf884334d40faf06
+#  M gldcore/Makefile.mk
+#  M utilities/build_number
+# ?? utilities/update_origin.sh
+diff --git a/gldcore/Makefile.mk b/gldcore/Makefile.mk
+index 45a36610..b2e627ed 100644
+--- a/gldcore/Makefile.mk
++++ b/gldcore/Makefile.mk
+@@ -155,4 +155,4 @@ gldcore/build.h: buildnum
  
- # download weather data
- if [ -d /usr/local/share/gridlabd ]; 
-then
-
+ buildnum: utilities/build_number
+ 	/bin/bash -c "source $(top_srcdir)/utilities/build_number $(top_srcdir) gldcore/build.h"
+-	(git remote -v ; git log -n 1 ; git status -s ; git diff ) > origin.txt
++	/bin/bash -c "source utilities/update_origin.sh" > origin.txt
+diff --git a/utilities/build_number b/utilities/build_number
+index cc6f1281..ead1fb0e 100755
+--- a/utilities/build_number
++++ b/utilities/build_number
+@@ -24,4 +24,3 @@ if [ "${LAST_STAMP:-none}" != "$THIS_STAMP" ]; then
+ 	echo "#define BUILD_STATUS $(git status -b --porcelain | sed -e 's/^/\"/g;s/$/\\n\"\\/g';echo \"\")" >> $2
+ 	cd -
+ fi
+-#ls -l $2
 ~~~
