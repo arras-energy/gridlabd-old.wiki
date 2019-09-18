@@ -1,0 +1,24 @@
+__NOTOC__
+The command line option --[[version]] now support options to obtain specific version/build information:
+
+=== (none) ===
+Outputs <tt><package> <major>.<minor>.<patch>-<build></tt>
+
+=== all ===
+Outputs <tt><package> <major>.<minor>.<patch>-<build> (<branch>) <platform></tt>
+
+=== package ===
+Outputs <tt><package></tt>
+
+=== number ===
+Outputs <tt><major>.<minor>.<patch></tt>
+
+=== build ===
+Outputs <tt><build></tt>
+
+=== platform ===
+Outputs <tt><platform></tt>
+
+=== branch ===
+Outputs <tt><branch></tt>
+
