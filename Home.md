@@ -64,3 +64,4 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[String]] property
 * [[Loader extensions]]
 * [[Automatic import conversion]]
+* [[Version]] command options
