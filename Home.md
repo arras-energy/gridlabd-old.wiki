@@ -65,4 +65,4 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Loader extensions]]
 * [[Automatic import conversion]]
 * [[Version]] command options
-* [[Weather subcommand]]
+* [[Weather subcommand]] [![YouTube](https://img.icons8.com/officexs/2x/youtube-play.png)](https://youtu.be/KTeOFbt-aiE)
