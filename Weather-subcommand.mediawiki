@@ -10,6 +10,7 @@ Command line:
   gridlabd delete <pattern>
   gridlabd info <file>
   gridlabd clean
+  gridlabd config
 
 = Description =
 
@@ -18,7 +19,14 @@ Weather data is archived in a GitHub repository. The <tt>weather</tt> subcommand
 == Index ==
 
 The <tt>index</tt> subcommand is used to obtain lists of weather files in the archive. The following command obtains a list of all weather files in the archive
-  gridlabd weather index
+  host% gridlabd weather index
+  AK-Adak_Nas.tmy3
+  AK-Ambler.tmy3
+  AK-Anaktuvuk_Pass.tmy3
+  ...
+  WY-Rock_Springs_Arpt_Green_River_Uo.tmy3
+  WY-Sheridan_County_Arpt.tmy3
+  WY-Worland_Municipal.tmy3
 
 The following command obtains a list of all the California weather files in the archive
   gridlabd weather index ^CA
@@ -26,20 +34,76 @@ The following command obtains a list of all the California weather files in the 
 The following command obtains a list of the weather files in the archive that have the word "San" in their name
   gridlabd weather index San
 
+== Get ==
+
+The <tt>get</tt> command downloads the specified weather files from the archive.
+
+To download a single weather file use the command:
+  host% gridlabd weather get CA-San_Diego_Lindbergh_Field.tmy3
+
+To download all the weather files in a state, use the command:
+  host% gridlabd weather get ^CA
+
+To download all the weather files matching a name pattern, use the command:
+  host% gridlabd weather get San_Diego
+
 == List ==
 
-== Get ==
+The <tt>list</tt> command displays a list of the local weather files that have been downloaded from the archive.
+
+To list a single weather file use the command:
+  host% gridlabd weather list CA-San_Diego_Lindbergh_Field.tmy3
+
+To list all the weather files in a state, use the command:
+  host% gridlabd weather list ^CA
+
+To list all the weather files matching a name pattern, use the command:
+  host% gridlabd weather list San_Diego
 
 == Delete ==
 
+The <tt>delete</tt> command deletes local weather files that have been downloaded from the archive.
+
+To delete a single weather file use the command:
+  host% gridlabd weather delete CA-San_Diego_Lindbergh_Field.tmy3
+
+To delete all the weather files in a state, use the command:
+  host% gridlabd weather delete ^CA
+
+To delete all the weather files matching a name pattern, use the command:
+  host% gridlabd weather delete San_Diego
+
 == Info ==
+
+The <tt>info</tt> command displays information about local weather files that have been downloaded from the archive.
+
+To display information about a single weather file use the command:
+  host% gridlabd weather info CA-San_Diego_Lindbergh_Field.tmy3
+
+To display information about all the weather files in a state, use the command:
+  host% gridlabd weather info ^CA
+
+To display information about all the weather files matching a name pattern, use the command:
+  host% gridlabd weather info San_Diego
+
+The information is output in CSV format for convenient manipulation using standard CSV readers. For example, the following command generates this output
+  host% gridlabd weather info San_Diego
+  Filepath,StationId,StationName,RegionName,TzOffset,Latitude,Longitude,Elevation
+  "/usr/local/share/gridlabd/CA-San_Diego_Lindbergh_Field.tmy3",722900,"SAN DIEGO LINDBERGH FIELD",CA,-8.0,32.733,-117.167,4
+  "/usr/local/share/gridlabd/CA-San_Diego_Miramar_Nas.tmy3",722930,"SAN DIEGO MIRAMAR NAS",CA,-8.0,32.867,-117.133,140
+  "/usr/local/share/gridlabd/CA-San_Diego_Montgomer.tmy3",722903,"SAN DIEGO/MONTGOMER",CA,-8.0,32.817,-117.133,129
+  "/usr/local/share/gridlabd/CA-San_Diego_North_Island_Nas.tmy3",722906,"SAN DIEGO NORTH ISLAND NAS",CA,-8.0,32.700,-117.200,15
 
 == Clean ==
 
-= Configuration File =
+The <tt>clean</tt> removes existing data from the archive index cache and refreshes the current index.
 
-The weather data configuration file <tt>gridlabd-weather.conf</tt> is located in the <tt>share/gridlabd</tt> folder in the installation folder. By default the installation folder is <tt>/usr/local</tt> but this can be changed using the <tt>--prefix</tt> option when building a custom install of <tt>gridlabd</tt>. You can change the default behavior of the <tt>weather</tt> subcommand by creating and altering this file.  When the file is not present, the following default values are used:
+== Config ==
 
+The weather data configuration file <tt>gridlabd-weather.conf</tt> is located in the <tt>share/gridlabd</tt> folder in the installation folder. (By default the installation folder is <tt>/usr/local</tt> but the system administrator can change the installation folder using the <tt>--prefix</tt> option when building a custom install of <tt>gridlabd</tt>.) You can change the default behavior of the <tt>weather</tt> subcommand by creating and altering the weather data configuration file.  
+
+To get a list of the current weather data configuration use the command
+  host% gridlabd weather config show
   GITHUB="https://github.com"
   GITHUBUSERCONTENT="https://raw.githubusercontent.com"
   COUNTRY="US"
@@ -48,4 +112,7 @@ The weather data configuration file <tt>gridlabd-weather.conf</tt> is located in
   GITBRANCH="master"
   CACHEDIR=".gridlabd-weather"
 
-You can use these values as a guide to creating a customized configuration file.
+You can use these values as a guide to creating a customized configuration file. When the file is not present, these following default values are used automatically.
+
+To reset the weather data configuration, use the command
+  host% gridlabd weather config reset
