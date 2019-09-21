@@ -1,5 +1,5 @@
 __NOTOC__
-[[gridlabd weather]] -- Weather subcommand CLI to manage the local weather data 
+[[weather subcommand]] -- Weather subcommand CLI to manage the local weather data 
 
 = Synopsis =
 Command line:
