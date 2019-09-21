@@ -116,3 +116,6 @@ You can use these values as a guide to creating a customized configuration file.
 
 To reset the weather data configuration, use the command
   host% gridlabd weather config reset
+
+= Tutorial =
+* [https://youtu.be/KTeOFbt-aiE YouTube video]
