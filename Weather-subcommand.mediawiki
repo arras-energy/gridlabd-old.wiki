@@ -163,10 +163,21 @@ To get a list of the current weather data configuration use the command
   GITHUBUSERCONTENT="https://raw.githubusercontent.com"
   COUNTRY="US"
   GITUSER="dchassin"
-  GITREPO="weather"
+  GITREPO="gridlabd-weather"
   GITBRANCH="master"
+  DATADIR="/usr/local/share/gridlabd/weather"
+  SVNLSOPTIONS="--config-option=servers:global:http-timeout=60 --non-interactive -r1"
 
 You can use these values as a guide to creating a customized configuration file. When the file is not present, these following default values are used automatically.
+
+To change the folder in which your weather data files are stored, use the command:
+
+  host% gridlabd weather config set DATADIR /tmp/weather
+
+To see where the weather data is stored, use the the command:
+
+  host% gridlabd weather config get DATADIR
+  /tmp/weather
 
 To reset the weather data configuration, use the command
   host% gridlabd weather config reset
