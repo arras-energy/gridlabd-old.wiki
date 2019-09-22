@@ -31,10 +31,10 @@ The <tt>index</tt> subcommand is used to obtain lists of weather files in the ar
   WY-Worland_Municipal.tmy3
 
 The following command obtains a list of all the California weather files in the archive
-  gridlabd weather index ^CA
+  host% gridlabd weather index ^CA
 
 The following command obtains a list of the weather files in the archive that have the word "San" in their name
-  gridlabd weather index San
+  host% gridlabd weather index San
 
 == Get ==
 
@@ -112,7 +112,6 @@ To get a list of the current weather data configuration use the command
   GITUSER="dchassin"
   GITREPO="weather"
   GITBRANCH="master"
-  CACHEDIR=".gridlabd-weather"
 
 You can use these values as a guide to creating a customized configuration file. When the file is not present, these following default values are used automatically.
 
