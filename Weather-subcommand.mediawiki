@@ -3,14 +3,14 @@ __NOTOC__
 
 = Synopsis =
 Command line:
-  gridlabd help
-  gridlabd index <pattern>
-  gridlabd list <pattern>
-  gridlabd get <pattern>
-  gridlabd delete <pattern>
-  gridlabd info <file>
-  gridlabd clean
-  gridlabd config
+  gridlabd weather help
+  gridlabd weather index <pattern>
+  gridlabd weather list <pattern>
+  gridlabd weather get <pattern>
+  gridlabd weather delete <pattern>
+  gridlabd weather info <pattern>
+  gridlabd weather clean
+  gridlabd weather config {show,reset}
 
 [https://youtu.be/KTeOFbt-aiE Tutorial video (~10 minutes)]
 
