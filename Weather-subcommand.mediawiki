@@ -12,7 +12,7 @@ Command line:
   gridlabd clean
   gridlabd config
 
-[https://youtu.be/KTeOFbt-aiE Tutorial (~10 minutes)]
+[https://youtu.be/KTeOFbt-aiE Tutorial video (~10 minutes)]
 
 = Description =
 
