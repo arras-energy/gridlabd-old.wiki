@@ -70,10 +70,10 @@ To download all the weather files in a state, use the command:
 
 To download all the weather files matching a name pattern, use the command:
   host% gridlabd weather get San_Diego
-  Downloading CA-San_Diego_Lindbergh_Field.tmy3... done
-  Downloading CA-San_Diego_Miramar_Nas.tmy3... done
-  Downloading CA-San_Diego_Montgomer.tmy3... done
-  Downloading CA-San_Diego_North_Island_Nas.tmy3... done
+  Refreshing CA-San_Diego_Lindbergh_Field.tmy3... done
+  Refreshing CA-San_Diego_Miramar_Nas.tmy3... done
+  Refreshing CA-San_Diego_Montgomer.tmy3... done
+  Refreshing CA-San_Diego_North_Island_Nas.tmy3... done
 
 == List ==
 
