@@ -32,9 +32,23 @@ The <tt>index</tt> subcommand is used to obtain lists of weather files in the ar
 
 The following command obtains a list of all the California weather files in the archive
   host% gridlabd weather index ^CA
+  CA-Alturas.tmy3
+  CA-Arcata_Airport.tmy3
+  CA-Bakersfield_Meadows_Field.tmy3
+  ...
+  CA-Van_Nuys_Airport.tmy3
+  CA-Visalia_Muni_Awos.tmy3
+  CA-Yuba_Co.tmy3
 
 The following command obtains a list of the weather files in the archive that have the word "San" in their name
   host% gridlabd weather index San
+  AK-Sand_Point.tmy3
+  CA-San_Diego_Lindbergh_Field.tmy3
+  CA-San_Diego_Miramar_Nas.tmy3
+  ...
+  TX-San_Antonio_Intl_Ap.tmy3
+  TX-San_Antonio_Kelly_Field_Afb.tmy3
+  TX-San_Antonio_Stinson.tmy3
 
 == Get ==
 
@@ -42,12 +56,24 @@ The <tt>get</tt> command downloads the specified weather files from the archive.
 
 To download a single weather file use the command:
   host% gridlabd weather get CA-San_Diego_Lindbergh_Field.tmy3
+  Downloading CA-San_Diego_Lindbergh_Field.tmy3... done
 
 To download all the weather files in a state, use the command:
   host% gridlabd weather get ^CA
+  Downloading CA-Alturas.tmy3... done
+  Downloading CA-Arcata_Airport.tmy3... done
+  Downloading CA-Bakersfield_Meadows_Field.tmy3... done
+  ...
+  Downloading CA-Van_Nuys_Airport.tmy3... done
+  Downloading CA-Visalia_Muni_Awos.tmy3... done
+  Downloading CA-Yuba_Co.tmy3... done
 
 To download all the weather files matching a name pattern, use the command:
   host% gridlabd weather get San_Diego
+  Downloading CA-San_Diego_Lindbergh_Field.tmy3... done
+  Downloading CA-San_Diego_Miramar_Nas.tmy3... done
+  Downloading CA-San_Diego_Montgomer.tmy3... done
+  Downloading CA-San_Diego_North_Island_Nas.tmy3... done
 
 == List ==
 
@@ -55,12 +81,24 @@ The <tt>list</tt> command displays a list of the local weather files that have b
 
 To list a single weather file use the command:
   host% gridlabd weather list CA-San_Diego_Lindbergh_Field.tmy3
+  CA-San_Diego_Lindbergh_Field.tmy3
 
 To list all the weather files in a state, use the command:
   host% gridlabd weather list ^CA
+  CA-Alturas.tmy3
+  CA-Arcata_Airport.tmy3
+  CA-Bakersfield_Meadows_Field.tmy3
+  ...
+  CA-Van_Nuys_Airport.tmy3
+  CA-Visalia_Muni_Awos.tmy3
+  CA-Yuba_Co.tmy3
 
 To list all the weather files matching a name pattern, use the command:
   host% gridlabd weather list San_Diego
+  CA-San_Diego_Lindbergh_Field.tmy3
+  CA-San_Diego_Miramar_Nas.tmy3
+  CA-San_Diego_Montgomer.tmy3
+  CA-San_Diego_North_Island_Nas.tmy3
 
 == Delete ==
 
@@ -79,22 +117,37 @@ To delete all the weather files matching a name pattern, use the command:
 
 The <tt>info</tt> command displays information about local weather files that have been downloaded from the archive.
 
-To display information about a single weather file use the command:
+To display information about a single downloaded weather file use the command:
   host% gridlabd weather info CA-San_Diego_Lindbergh_Field.tmy3
+  Filepath,StationId,StationName,RegionName,TzOffset,Latitude,Longitude,Elevation
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Lindbergh_Field.tmy3",722900,"SAN DIEGO LINDBERGH FIELD",CA,-8.0,32.733,-117.167,4
 
-To display information about all the weather files in a state, use the command:
+To display information about all the downloaded weather files in a state, use the command:
   host% gridlabd weather info ^CA
+  Filepath,StationId,StationName,RegionName,TzOffset,Latitude,Longitude,Elevation
+  "/usr/local/share/gridlabd/US/CA-Alturas.tmy3",725958,"ALTURAS",CA,-8.0,41.500,-120.533,1341
+  "/usr/local/share/gridlabd/US/CA-Arcata_Airport.tmy3",725945,"ARCATA AIRPORT",CA,-8.0,40.983,-124.100,62
+  "/usr/local/share/gridlabd/US/CA-Bakersfield_Meadows_Field.tmy3",723840,"BAKERSFIELD MEADOWS FIELD",CA,-8.0,35.433,-119.050,149
+  ...
+  "/usr/local/share/gridlabd/US/CA-Van_Nuys_Airport.tmy3",722886,"VAN NUYS AIRPORT",CA,-8.0,34.217,-118.483,235
+  "/usr/local/share/gridlabd/US/CA-Visalia_Muni_Awos.tmy3",723896,"VISALIA MUNI (AWOS)",CA,-8.0,36.317,-119.400,89
+  "/usr/local/share/gridlabd/US/CA-Yuba_Co.tmy3",724838,"YUBA CO",CA,-8.0,39.100,-121.567,19
 
-To display information about all the weather files matching a name pattern, use the command:
+To display information about all the downloaded weather files matching a name pattern, use the command:
   host% gridlabd weather info San_Diego
+  Filepath,StationId,StationName,RegionName,TzOffset,Latitude,Longitude,Elevation
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Lindbergh_Field.tmy3",722900,"SAN DIEGO LINDBERGH FIELD",CA,-8.0,32.733,-117.167,4
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Miramar_Nas.tmy3",722930,"SAN DIEGO MIRAMAR NAS",CA,-8.0,32.867,-117.133,140
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Montgomer.tmy3",722903,"SAN DIEGO/MONTGOMER",CA,-8.0,32.817,-117.133,129
+  "/usr/local/share/gridlabd/US/CA-San_Diego_North_Island_Nas.tmy3",722906,"SAN DIEGO NORTH ISLAND NAS",CA,-8.0,32.700,-117.200,15
 
 The information is output in CSV format for convenient manipulation using standard CSV readers. For example, the following command generates this output
   host% gridlabd weather info San_Diego
   Filepath,StationId,StationName,RegionName,TzOffset,Latitude,Longitude,Elevation
-  "/usr/local/share/gridlabd/CA-San_Diego_Lindbergh_Field.tmy3",722900,"SAN DIEGO LINDBERGH FIELD",CA,-8.0,32.733,-117.167,4
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Lindbergh_Field.tmy3",722900,"SAN DIEGO LINDBERGH FIELD",CA,-8.0,32.733,-117.167,4
   "/usr/local/share/gridlabd/CA-San_Diego_Miramar_Nas.tmy3",722930,"SAN DIEGO MIRAMAR NAS",CA,-8.0,32.867,-117.133,140
-  "/usr/local/share/gridlabd/CA-San_Diego_Montgomer.tmy3",722903,"SAN DIEGO/MONTGOMER",CA,-8.0,32.817,-117.133,129
-  "/usr/local/share/gridlabd/CA-San_Diego_North_Island_Nas.tmy3",722906,"SAN DIEGO NORTH ISLAND NAS",CA,-8.0,32.700,-117.200,15
+  "/usr/local/share/gridlabd/US/CA-San_Diego_Montgomer.tmy3",722903,"SAN DIEGO/MONTGOMER",CA,-8.0,32.817,-117.133,129
+  "/usr/local/share/gridlabd/US/CA-San_Diego_North_Island_Nas.tmy3",722906,"SAN DIEGO NORTH ISLAND NAS",CA,-8.0,32.700,-117.200,15
 
 == Clean ==
 
