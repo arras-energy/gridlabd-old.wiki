@@ -54,7 +54,7 @@ A <tt>GLM</tt> file may load a Python module to implement event handlers.  The s
 
   module module_name;
 
-## Module variables
+=== Module variables ===
 
 If you want to set module variables that will be accessible through the module object in python, you can use the syntax
 
@@ -66,7 +66,7 @@ In this case you can read or write the string using the python syntax
 
   >>> gridlabd.variable_name
 
-## Module Event Handlers
+=== Module Event Handlers ===
 
 The following module event handlers may be defined in the module.
   
