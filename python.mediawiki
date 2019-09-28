@@ -200,7 +200,7 @@ The following example runs the model in Python:
   [Clang 8.0.0 (clang-800.0.42.1)] on darwin
   Type "help", "copyright", "credits" or "license" for more information.
   >>> import gridlabd
-  >>> gridlabd.command('validate.glm')
+  >>> gridlabd.command('test')
   1
   >>> gridlabd.start('wait')
   timestamp,x
