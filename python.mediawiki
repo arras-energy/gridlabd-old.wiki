@@ -54,6 +54,20 @@ A <tt>GLM</tt> file may load a Python module to implement event handlers.  The s
 
   module module_name;
 
+## Module variables
+
+If you want to set module variables that will be accessible through the module object in python, you can use the syntax
+
+  module module_name {
+    variable_name "initial value";
+  }
+
+In this case you can read or write the string using the python syntax
+
+  >>> gridlabd.variable_name
+
+## Module Event Handlers
+
 The following module event handlers may be defined in the module.
   
   def on_init(t):
@@ -73,7 +87,7 @@ The following module event handlers may be defined in the module.
       # add your code here
       return None
 
-The module hooks are called automatically when they are defined.  There is no need to specify them in the GLM file. Note that there are no module hooks for sync events.
+The module event handlers are called automatically used when they are defined.  There is no need to specify them in the GLM file. Note that there are no module event handlers for sync events.
 
 In addition, objects may call individual event handlers by defining the handler as follows:
 
@@ -82,21 +96,21 @@ In addition, objects may call individual event handlers by defining the handler 
       return gridlabd.NEVER # return an integer value of t or later to cause iteration
                             # return an integer value less than t to stop simulation
 
-The object hooks the event handler as follows:
+The object event handler are specified in a GLM file as follows:
 
   object my_class {
-    on_init python:module_name.init_handler;
-    on_precommit python:module_name.precommit_handler;
-    on_presync python:module_name.presync_handler;
-    on_sync python:module_name.sync_handler;
-    on_postsync python:module_name.postsync_handler;
-    on_commit python:module_name.commit_handler;
-    on_term python:module_name.term_handler;
+    on_init "python:module_name.init_handler";
+    on_precommit "python:module_name.precommit_handler";
+    on_presync "python:module_name.presync_handler";
+    on_sync "python:module_name.sync_handler";
+    on_postsync "python:module_name.postsync_handler";
+    on_commit "python:module_name.commit_handler";
+    on_term "python:module_name.term_handler";
   }
 
 == Methods ==
 
-The module support methods to setup, access and control the simulation.
+The module supports the following methods to setup, access and control the simulation. For example list of available methods and variables, see the output of the module 'help' command.
 
 === command(argument) ===
 
@@ -298,4 +312,5 @@ The first few lines of output are in `house.csv`:
   house:39,2019-01-01 00:00:00 PST,+73.763
 
 == See also ==
+
 * [[Python subcommand]]
