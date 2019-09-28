@@ -298,3 +298,4 @@ The first few lines of output are in `house.csv`:
   house:39,2019-01-01 00:00:00 PST,+73.763
 
 == See also ==
+* [[Python subcommand]]
