@@ -55,7 +55,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Library subcommand]]
 
 # Command line options
-* [[Automatic input file conversion]]
+* [[Automatic import conversion]]
 * --[[version]] command options
 * --[[daemon]] and --[[remote]] command line options
 * --[[gdb]], --[[lldb]], --[[valgrind]] command line options
