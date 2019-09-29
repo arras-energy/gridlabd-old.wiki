@@ -7,6 +7,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 
 # GLM Language
 * [[Curl]] macro
+* [[Dump]] directive
 * [[Insert]] macro
 * [[Events]] handlers
 * [[On_exit]] macro
@@ -48,22 +49,32 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * [[Orderbook]]
 * [[Agent]]
 
-# New Capabilities
+# Subcommands
+* [[Weather subcommand]] and [YouTube Tutorial](https://youtu.be/KTeOFbt-aiE)
+* [[Python subcommand]]
+* [[Library subcommand]]
+
+# Command line options
+* [[Automatic input file conversion]]
+* --[[version]] command options
 * --[[daemon]] and --[[remote]] command line options
 * --[[gdb]], --[[lldb]], --[[valgrind]] command line options
 * --[[origin]] command line option
+
+# Macros
+* #[[exec]]
+
+# Global variables
+* [[Glm_save_options]]
+* [[Ignore_errors]]
+* [[Filesave_options]]
+
+# New Capabilities
 * [[ISO8601]] date format
 * [[Json output]] format 
 * [[Json property]] format
-* [[Dump]] directive
 * [[Voltdump currdump]] options
-* [[Glm_save_options]] global
 * [[Python]] module
-* [[Ignore_errors]] global
 * [[Docker hub]] workflows
 * [[String]] property
 * [[Loader extensions]]
-* [[Automatic import conversion]]
-* [[Version]] command options
-* [[Weather subcommand]] and [YouTube Tutorial](https://youtu.be/KTeOFbt-aiE)
-* [[Python subcommand]]
