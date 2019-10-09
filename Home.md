@@ -60,6 +60,7 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * --[[daemon]] and --[[remote]] command line options
 * --[[gdb]], --[[lldb]], --[[valgrind]] command line options
 * --[[origin]] command line option
+* --[[cite]] command line option
 
 # Macros
 * #[[exec]]
