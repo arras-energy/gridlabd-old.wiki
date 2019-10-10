@@ -66,9 +66,11 @@ The documentation for the current release of GridLAB-D is provided by the [GridL
 * #[[exec]]
 
 # Global variables
+* [[Deltamode_allowed]]
 * [[Glm_save_options]]
 * [[Ignore_errors]]
 * [[Filesave_options]]
+* [[<ext>_save_options]]
 
 # New Capabilities
 * [[ISO8601]] date format
