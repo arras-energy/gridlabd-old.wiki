@@ -1,8 +1,8 @@
-Voltdump 
+# Voltdump 
 
 The voltdump object produces a dump of the voltages at the nodes. This can be used to determine the cause of convergence problems.
 
-Currdump
+# Currdump
 The currdump object produces a dump of the currents at the nodes. This can be used to determine the cause of convergence problems.
 
 A use case example of each below: 
