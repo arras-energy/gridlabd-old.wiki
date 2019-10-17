@@ -1,5 +1,5 @@
 __NOTOC__
-The command line option --[[version==insert_option]] now support options to obtain specific version/build information:
+The command line option --[[version]] now support options to obtain specific version/build information. The syntax to obtain the version of GridLAB-D is as follows: <tt>--version==option</tt> where the available options ares as follows:
 
 === (none) ===
 Outputs <tt><package> <major>.<minor>.<patch>-<build></tt>.
