@@ -1,5 +1,5 @@
 __NOTOC__
-The command line option --[[version]] now support options to obtain specific version/build information:
+The command line option --[[version==insert_option]] now support options to obtain specific version/build information:
 
 === (none) ===
 Outputs <tt><package> <major>.<minor>.<patch>-<build></tt>.
