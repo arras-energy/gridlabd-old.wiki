@@ -1,21 +1,20 @@
-__NOTOC__
-JSON property format
+[[JSON property]] -- JSON property format
 
-= Synopsis =
+# Synopsis
 GLM:
   object class {
-    property {tag1:value1; tag2:value2; ...; tagN:valueN};
+    property {tag1:value1; tag2:value2; ...; tagN:valueN}; // DEPRECATED
     property {"tag1":"value1", "tag2":"value2", ..., "tagN":"valueN"};
   }
 
-= Description =
+# Description
 
 Properties that have parts may be set or updated using JSON-formatted data.
 
-= Example =
+# Example
 
 The following examples set the property `z` to the value `-i`:
-
+~~~
   class example {
     complex z;
   }
@@ -34,6 +33,9 @@ The following examples set the property `z` to the value `-i`:
   object example {
     z {mag:-1.0; ang:0};
   }
-= See also =
+~~~
 
-* [[json output]] format
+# See also
+* [[JSON input]] format
+* [[JSON output]] format
+
