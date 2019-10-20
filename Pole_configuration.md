@@ -1,7 +1,7 @@
-__NOTOC__
+[[Pole_configuration]] -- Pole configuration library
 
-== Synopsis ==
-
+# Synopsis
+~~~
  class pole_configuration {
  	enumeration {STEEL=1, CONCRETE=2, WOOD=0} pole_type; // material from which pole is made
  	double design_ice_thickness[in]; // design ice thickness on conductors
@@ -25,11 +25,13 @@ __NOTOC__
  	double repair_time[h]; // pole repair time
  	enumeration {NONE, CREOSOTE, PENTA, CCA} treatment_method; // pole treatment method
  }
+~~~
 
-== Description ==
+# Description
 
-See [https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf] for details on values for the pole library.
+See [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf) for details on values for the pole library.
 
-== See also ==
+# See also
 
-* [[pole]]
+* [[pole]] object
+* [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf)
