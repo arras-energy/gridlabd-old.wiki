@@ -1,22 +1,25 @@
-__NOTOC__
+[[python]] -- Python module
 
-[[python]] -- python module
-
-== Synopsis ==
+# Synopsis
 
 Python 3.6 or greater:
+~~~
   >>> import gridlabd
   >>> gridlabd.title()
   >>> gridlabd.version()
   >>> gridlabd.copyright()
   >>> gridlabd.credits()
   >>> gridlabd.license()
+~~~
 Output streams:
+~~~
   >>> gridlabd.output(message)
   >>> gridlabd.debug(message)
   >>> gridlabd.warning(message)
   >>> gridlabd.error(message)
+~~~
 Simulation control:
+~~~
   >>> gridlabd.reset() # TODO
   >>> gridlabd.command(argument)
   >>> gridlabd.start(mode)
@@ -25,12 +28,16 @@ Simulation control:
   >>> gridlabd.pause()
   >>> gridlabd.pauseat(datetime)
   >>> gridlabd.resume()
+~~~
 Model control:
+~~~
   >>> gridlabd.module(name)
   >>> gridlabd.add(block,data)
   >>> gridlabd.load(filename)
   >>> gridlabd.save(filename)
+~~~
 Gets:
+~~~
   >>> gridlabd.get(item)
   >>> gridlabd.get_class(name)
   >>> gridlabd.get_object(name)
@@ -38,66 +45,75 @@ Gets:
   >>> gridlabd.get_value(name,property)
   >>> gridlabd.get_transform(name) # TODO
   >>> gridlabd.get_schedule(name)
+~~~
 Sets:
+~~~
   >>> gridlabd.set_global(name,value)
   >>> gridlabd.set_value(name,property,value)
+~~~
 Units:
+~~~
   >>> gridlabd.convert_unit(string,to)
   >>> gridlabd.convert_unit(real,from,to)
   >>> gridlabd.convert_unit(complex,from,to) # TODO
+~~~
 
-== Description ==
+# Description
 
-The [[python]] module <tt>gridlabd</tt> loads an instance of GridLAB-D into the current instance of python.  Only one instance may be loaded per instance of python.
+The [[python]] module `gridlabd` loads an instance of GridLAB-D into the current instance of python.  Only one instance may be loaded per instance of python.
 
-A <tt>GLM</tt> file may load a Python module to implement event handlers.  The syntax for loading a Python module is the same as that for loading a GridLAB-D module:
-
+A `.glm` file may load a Python module to implement event handlers.  The syntax for loading a Python module is the same as that for loading a GridLAB-D module:
+~~~
   module module_name;
+~~~
 
-=== Module variables ===
+## Module variables 
 
 If you want to set module variables that will be accessible through the module object in python, you can use the syntax
-
+~~~
   module module_name {
     variable_name "initial value";
   }
+~~~
 
 In this case you can read or write the string using the python syntax
-
+~~~
   >>> gridlabd.variable_name
+~~~
 
-=== Module Event Handlers ===
+## Module Event Handlers
 
 The following module event handlers may be defined in the module.
-  
+~~~
   def on_init(t):
       # add your code here
       return True # return False to fail initialization
-  
+
   def on_precommit(t):
       # add your code here
       return True # return False to fail initialization
-  
+
   def on_commit(t):
       # add your code here
       return gridlabd.NEVER # return an integer value of t or later to cause iteration
                             # return an integer value less than t to stop simulation
-  
+
   def on_term(t):
       # add your code here
       return None
+~~~
 
 The module event handlers are called automatically used when they are defined.  There is no need to specify them in the GLM file. Note that there are no module event handlers for sync events.
 
 In addition, objects may call individual event handlers by defining the handler as follows:
-
+~~~
   def event_handler(obj,t):
       # add your code here
       return gridlabd.NEVER # return an integer value of t or later to cause iteration
                             # return an integer value less than t to stop simulation
-
+~~~
 The object event handler are specified in a GLM file as follows:
-
+~~~
   object my_class {
     on_init "python:module_name.init_handler";
     on_precommit "python:module_name.precommit_handler";
@@ -107,78 +123,79 @@ The object event handler are specified in a GLM file as follows:
     on_commit "python:module_name.commit_handler";
     on_term "python:module_name.term_handler";
   }
+~~~
 
-== Methods ==
+# Methods
 
-The module supports the following methods to setup, access and control the simulation. For example list of available methods and variables, see the output of the module 'help' command.
+The module supports the following methods to setup, access and control the simulation. For example list of available methods and variables, see the output of the module `help` command.
 
-=== command(argument) ===
+## command(argument)
 
-The <tt>command</tt> method sends a command line argument to the gridlabd instance.  Command line arguments are processed in the order they are received when the <tt>start</tt> method is called.
+The `command` method sends a command line argument to the gridlabd instance.  Command line arguments are processed immediately in the order they are received.
 
-=== start(mode) ===
+## start(mode)
 
-The <tt>start</tt> method processes the command line arguments, initializes the simulation, and start running the clock. Valid modes are 
-* <tt>thread</tt>: The simulation starts immediately as a separate thread. The call returns immediately.
-* <tt>pause</tt>: The simulation is initialized as a separate thread but does not start. The call returns immediately.
-* <tt>wait</tt>: The simulation starts in the same thread. The call does not return until the simulation is done.
+The `start` method completes processing of the command line arguments, initializes the simulation, and starts running the clock. Valid modes are 
+* `thread`: The simulation starts immediately as a separate thread. The call returns immediately.
+* `pause`: The simulation is initialized as a separate thread but does not start. The call returns immediately.
+* `wait`: The simulation starts in the same thread. The call does not return until the simulation is done.
 
-=== gridlabd.wait() ===
+## gridlabd.wait()
 
-The <tt>wait</tt> method waits for the running simulation to stop.
+The `wait` method waits for the running simulation to stop.
 
-=== gridlabd.cancel() ===
+## gridlabd.cancel() 
 
-The <tt>cancel</tt> method cancels the current simulation.
+The `cancel` method cancels the current simulation.
 
-=== gridlabd.pause() ===
+## gridlabd.pause()
 
-The <tt>pause</tt> method immediately pauses the simulation.
+The `pause` method immediately pauses the simulation.
 
-=== gridlabd.pauseat(datetime) ===
+## gridlabd.pauseat(datetime)
 
-The <tt>pauseat</tt> method pauses the simulation at the specified <tt>datetime</tt>. If the simulation is already paused at an earlier, it resumes automatically until the specified <tt>datetime</tt> is reached.
+The `pauseat` method pauses the simulation at the specified `datetime`. If the simulation is already paused at an earlier, it resumes automatically until the specified `datetime` is reached.
 
-=== gridlabd.resume() ===
+## gridlabd.resume()
 
 The simulation is resumed with no specified stop time.
 
-=== gridlabd.get(item) ===
+## gridlabd.get(item)
 
-Gets a list of items, where item is one of <tt>globals</tt>, <tt>modules</tt>, <tt>classes</tt>, or <tt>objects</tt>.
+Gets a list of items, where item is one of `globals`, `modules`, `classes`, or `objects`.
 
-=== gridlabd.get_class(name) ===
+## gridlabd.get_class(name)
 
 Gets a description of the class named.
 
-=== gridlabd.get_object(name) ===
+## gridlabd.get_object(name)
 
 Gets a description of the object named.
 
-=== gridlabd.get_global(name) ===
+## gridlabd.get_global(name)
 
-Get the global variable <tt>name</tt>. The value will be a string formatted by GridLAB-D.
+Get the global variable `name`. The value will be a string formatted by GridLAB-D.
 
-=== gridlabd.set_global(name,value) ===
+## gridlabd.set_global(name,value) 
 
-Set the global variable <tt>name</tt> to <tt>value</tt>. The value must be a string that can be interpreted by GridLAB-D.
+Set the global variable `name` to `value`. The value must be a string that can be interpreted by GridLAB-D.
 
-=== gridlabd.get_value(name,property) ===
+## gridlabd.get_value(name,property)
 
 Get the value of the property of an object. The value will be a string formatted by GridLAB-D.
 
-=== gridlabd.set_value(name,property,value) ===
+## gridlabd.set_value(name,property,value)
 
 Set the value of the property of an object. The value must be a string that can be interpreted by GridLAB-D.
 
-=== gridlabd.save(file) ===
+## gridlabd.save(file) 
 
-Saves the full model to the file.  The currently supported formats are <tt>.glm</tt>, <tt>.xml</tt>, and <tt>.json</tt>.  For GLM files, the save content is controlled by the [[glm_save_options]] global variable.
+Saves the full model to the file.  The currently supported formats are `.glm`, `.xml`, and `.json`.  For GLM files, the save content is controlled by the [[glm_save_options]] global variable.
 
-== Example ==
+# Example
 
-The following model is <tt>test.glm</tt>:
-
+The following model is `test.glm`:
+~~~
   module test;
   clock {
   	starttime '2018-01-01 00:00:00';
@@ -192,9 +209,10 @@ The following model is <tt>test.glm</tt>:
   	x "type:lognormal(0,1); refresh:5min";
   	on_commit python:test.commit;
   }
+~~~
 
-The following is the file <tt>test.py</tt>:
-
+The following is the file `test.py`:
+~~~
   def on_init(t) :
   	gridlabd.output("timestamp,x")
   	return True
@@ -206,9 +224,9 @@ The following is the file <tt>test.py</tt>:
   def commit(obj,t) :
   	gridlabd.debug("%s.commit(obj='%s',t=%d) ok" % (gridlabd.__name__,obj,t))
   	return gridlabd.NEVER
-
+~~~
 The following example runs the model in Python:
-
+~~~
   host% python3
   Python 3.7.0 (default, Aug 22 2018, 15:22:29) 
   [Clang 8.0.0 (clang-800.0.42.1)] on darwin
@@ -233,11 +251,11 @@ The following example runs the model in Python:
   2018-01-01 01:00:00 UTC,0.603100
   4362511024
   >>> quit()
-
+~~~
 The following example records all house temperature when the model commit if performed:
 
 The model is `test_house.glm`:
-
+~~~
   module my_test;
   clock {
   	timezone "US/CA/San Francisco";
@@ -255,9 +273,9 @@ The model is `test_house.glm`:
   		on_commit "python:my_test.record_house";
   	};
   }
-
+~~~
 The module is `my_test.py`:
-
+~~~
   import os
   
   def find(criteria) :
@@ -291,15 +309,15 @@ The module is `my_test.py`:
   
   def on_term(t):
   	recorder.close()
-
+~~~
 The run script is `test_house.py`:
-
+~~~
   import gridlabd
   gridlabd.command("test_house.glm")
   gridlabd.start("wait")
-
+~~~
 The first few lines of output are in `house.csv`:
-
+~~~
   name,datetime,temperature
   house:49,2019-01-01 00:00:00 PST,+71.3573
   house:48,2019-01-01 00:00:00 PST,+72.1508
@@ -310,7 +328,8 @@ The first few lines of output are in `house.csv`:
   house:42,2019-01-01 00:00:00 PST,+75.6871
   house:41,2019-01-01 00:00:00 PST,+71.4308
   house:39,2019-01-01 00:00:00 PST,+73.763
+~~~
 
-== See also ==
+# See also
 
 * [[Python subcommand]]
