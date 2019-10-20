@@ -13,7 +13,7 @@ where
 
 The --[[remote]] command line option is used to send a gridlabd command to a machine running a gridlabd [[daemon]].
 
-The `hostname~ is the internet host on which the daemon is running. If `localhost` or `127.0.0.1` is used the local machine is used.
+The `hostname` is the internet host on which the daemon is running. If `localhost` or `127.0.0.1` is used the local machine is used.
 
 The `port` number is by default `6266`, or the value specified in the configuration, which is by default located at `${GLD_ETC}/gridladb.cnf`.
 
