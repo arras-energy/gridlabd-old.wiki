@@ -27,6 +27,6 @@ Generally, any node in a powerflow model can be upgraded to a pole by providing 
 Specifying `equipment_area` and `equipment_height` will cause the equipment wind load to be computed.
 
 # See also
-* [[pole_configuration]]
+* [[Pole_configuration]]
 * [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf)
 * [Pole Degradation Model](https://www.sciencedirect.com/science/article/pii/S0167473005000457)
