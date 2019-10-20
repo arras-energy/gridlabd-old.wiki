@@ -8,7 +8,7 @@ GLM:
 
 # Description
 
-The GridLAB-D GLM loader can be extended at runtime using the `extension` directive.  This loads a runtime library by that name, which is called a ''loader extension module''.  The runtime library can be installed in the local working folder, or in one of the system library folders in `LD_LIBRARY_PATH` (on Linux) or `DYLD_LIBRARY_PATH` (on Darwin).
+The GridLAB-D GLM loader can be extended at runtime using the `extension` directive.  This loads a runtime library by that name, which is called a *loader extension module*.  The runtime library can be installed in the local working folder, or in one of the system library folders in `LD_LIBRARY_PATH` (on Linux) or `DYLD_LIBRARY_PATH` (on Darwin).
 
 # Implementation
 
