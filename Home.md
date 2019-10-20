@@ -1,3 +1,9 @@
+***
+
+**IMPORTANT NOTE**: As of 10/20/19 this wiki is transitioning to the project `docs/` folder.  The wikis are current for the master but not for the branches.  When the branch `restructure_install` is merged, this wiki will be obsolete and users will be redirected automatically to the GitHub `docs/` folder instead. At that time, this wiki will be only used for project administrator documentation and all user/developer wiki pages will be deleted.
+
+***
+
 The documentation for the current release of GridLAB-D is provided by the [GridLAB-D Project on ShoutWiki](http://gridlab-d.shoutwiki.com/wiki/Main_Page).  The documentation on this site is only for the improvements supported by this repository.
 
 # How To
