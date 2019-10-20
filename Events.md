@@ -1,18 +1,37 @@
-Objects can be assigned external event handlers using the <tt>on_*</tt> load method.  The following events may be handled: init, precommit, presync, sync, postsync, commit, finalize.  The syntax for implementing event handlers is
+[[Events]] -- Object event handlers
 
-  object <object_name> {
-    on_init "filename.ext";
-    on_precommit "filename.ext";
-    on_presync "filename.ext";
-    on_sync "filename.ext";
-    on_postsync "filename.ext";
-    on_commit "filename.ext";
-    on_finalize "filename.ext";
+Objects can be assigned external event handlers using the `on_*` load method.  The following events may be handled: `init`, `precommit`, `presync`, `sync`, `postsync`, `commit`, `finalize`.  The syntax for implementing event handlers is
+~~~
+  object class {
+    on_init "command";
+    on_precommit "command";
+    on_presync "command";
+    on_sync "command";
+    on_postsync "command";
+    on_commit "command";
+    on_finalize "command";
   }
+~~~
+where "command" is the event command. 
 
-where "filename.ext" is the shell command.
+## Python support
 
-== Shell environment ==
+If the command is to be processed in the Python environment, use the "python:" prefix, e.g.,
+~~~
+  object name {
+    on_sync "python:module.method";
+  }
+~~~
+In this case, the function `method` in the python3 `module` must be defined as follows:
+~~~
+def method(name,t1):
+  // process object name at timestamp t1
+  // return t2 for time of upcoming event
+  // return gridlabd.NEVER for no upcoming event
+  // return gridlabd.INVALID for error
+~~~
+
+## Shell environment
 
 The following global variables are copied to the shell environment when the script is called
 
@@ -21,7 +40,8 @@ The following global variables are copied to the shell environment when the scri
 * ''server_portnum'': <tt>PORT</tt> is the server port number
 * ''object_name'': <tt>OBJECT</tt> is the object name
 
-== Example ==
+# Example
+~~~
   module residential;
   #set suppress_repeat_messages=0
   #option server
@@ -45,3 +65,4 @@ The following global variables are copied to the shell environment when the scri
   		file air_temperature.csv;
   	};
   }
+~~~
