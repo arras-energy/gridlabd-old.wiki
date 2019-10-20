@@ -74,7 +74,14 @@ Example:
   {
   	if ( buffer == NULL )
   	{
-  		// return length of result only
+  		if ( len == 0 )
+  		{
+  			// return length of result only
+  	  	}
+  	  	else
+  	  	{
+  	  	  	// return non-zero if len > length of result
+  	  	}
   	}
   	else if ( len == 0 )
   	{
