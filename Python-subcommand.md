@@ -4,6 +4,7 @@
 ~~~
   host% gridlabd python options
 ~~~
+where `options` are the python command options
 
 # Description
 
