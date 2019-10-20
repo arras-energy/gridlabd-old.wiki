@@ -18,9 +18,9 @@
 
 # Description
 
-The pole failure model is described in [https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf]. 
+The pole failure model is described in [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf). 
 
-The pole reaches end of life status based on a degradation rate that is defined by minimum shell thickness of 2". See [https://www.sciencedirect.com/science/article/pii/S0167473005000457] details.
+The pole reaches end of life status based on a degradation rate that is defined by minimum shell thickness of 2". See [Pole Degradation Model](https://www.sciencedirect.com/science/article/pii/S0167473005000457) details.
 
 Generally, any node in a powerflow model can be upgraded to a pole by providing the [[weather]] and [[pole_configuration]] object references. 
 
@@ -29,4 +29,4 @@ Specifying `equipment_area` and `equipment_height` will cause the equipment wind
 # See also
 * [[pole_configuration]]
 * [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/master/powerflow/docs/pole_loading.pdf)
-* [Ploe Degradation Model](https://www.sciencedirect.com/science/article/pii/S0167473005000457)
+* [Pole Degradation Model](https://www.sciencedirect.com/science/article/pii/S0167473005000457)
