@@ -1,23 +1,28 @@
-The global variable [[validto_context]] may be used to control whether '''precommit''' and '''commit''' events are suppressed before the ''valid_to'' time is reached.
+[[Validto_context]] -- Control how `valid_to` time is used
 
-== Syntax ==
-
+# Synopsis
+~~~
   #set validto_context=SYNC|PRECOMMIT|COMMIT
+~~~
 
-=== SYNC ===
+# Description
 
-The '''SYNC''' option is the default and cannot be deactivated. It does not need to be included.
+The global variable [[validto_context]] may be used to control whether `precommit` and `commit` events are suppressed before the `valid_to` time is reached.
 
-=== PRECOMMIT ===
+## SYNC
 
-The '''PRECOMMIT''' option may be used to suppress calls to '''precommit''' prior to the ''valid_to'' time.
+The `SYNC` option is the default and cannot be deactivated. It does not need to be included.
 
-=== COMMIT ===
+## PRECOMMIT
 
-The '''COMMIT''' option may be used to suppress calls to '''commit''' prior to the ''valid_to'' time.
+The `PRECOMMIT` option may be used to suppress calls to `precommit` prior to the `valid_to` time.
 
-== Example ==
+## COMMIT 
 
+The `COMMIT` option may be used to suppress calls to `commit` prior to the `valid_to` time.
+
+# Example
+~~~
   class test {
       randomvar x;
       intrinsic precommit(TIMESTAMP t0, TIMESTAMP t1) {
@@ -37,7 +42,8 @@ The '''COMMIT''' option may be used to suppress calls to '''commit''' prior to t
           interval 1min;
       };
   }
+~~~
 
-== Caveat ==
+# Caveat
 
 This feature may have undesired effects on classes that were designed prior to its introduction.  
