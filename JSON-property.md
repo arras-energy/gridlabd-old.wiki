@@ -2,11 +2,12 @@
 
 # Synopsis
 GLM:
+~~~
   object class {
     property {tag1:value1; tag2:value2; ...; tagN:valueN}; // DEPRECATED
     property {"tag1":"value1", "tag2":"value2", ..., "tagN":"valueN"};
   }
-
+~~~
 # Description
 
 Properties that have parts may be set or updated using JSON-formatted data.
