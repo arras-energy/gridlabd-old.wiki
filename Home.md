@@ -1,6 +1,6 @@
 ***
 
-**IMPORTANT NOTE**: As of 10/20/19 this wiki is transitioning to the project `docs/` folder.  The wikis are current for the master but not for the branches.  When the branch `restructure_install` is merged, this wiki will be obsolete and users will be redirected automatically to the GitHub `docs/` folder instead. At that time, this wiki will be only used for project administrator documentation and all user/developer wiki pages will be deleted.
+**IMPORTANT NOTE**: As of 10/20/19 this wiki is transitioning to the project `docs/` folder.  The wikis are current for the master but not for the branches.  When the branch `restructure_install` PR [#374](https://github.com/dchassin/gridlabd/pull/374) is merged, this wiki will be obsolete and users will be redirected automatically to the GitHub `docs/` folder instead. At that time, this wiki will be only used for project administrator documentation and all user/developer wiki pages will be deleted.
 
 ***
 
