@@ -33,5 +33,5 @@ See [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/grip/powerflow
 
 # See also
 
-* [[pole]] object
+* [[Pole]] object
 * [Pole Loading Model](https://github.com/dchassin/gridlabd/raw/grip/powerflow/docs/pole_loading.pdf)
