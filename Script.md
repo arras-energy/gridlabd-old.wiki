@@ -1,4 +1,4 @@
-[[script]] - Directive to run external commands
+[[Script]] - Directive to run external commands on simulation events
 
 # Synopsis
 ~~~
