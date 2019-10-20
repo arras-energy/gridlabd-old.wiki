@@ -2,15 +2,22 @@
 
 # Synopsis
 ~~~
-  class <class-name> {
-    string <property-name>;
+  class class-name {
+    string property-name;
   }
-  object <class-name> {
-    <property-name> "<property-value>";
+  object class-name {
+    property-name "property-value";
+  }
+~~~
+or
+~~~
+  object class-name {
+    property-name """multiline
+property-value""";
   }
 ~~~
 
-# Desciption
+# Description
 
 The `string` property allows storage and import/export of strings of arbitrary length.
 
