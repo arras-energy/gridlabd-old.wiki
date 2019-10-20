@@ -2,7 +2,7 @@
 
 # Synopsis
 ~~~
-  host% gridlabd python <options>
+  host% gridlabd python options
 ~~~
 
 # Description
