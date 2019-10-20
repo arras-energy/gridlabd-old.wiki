@@ -1,4 +1,4 @@
-[[Json output]] -- JSON output format
+[[JSON output]] -- JSON output format
 
 # Synopsis
 Command line:
