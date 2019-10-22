@@ -76,3 +76,10 @@ host% make clean
 # Caveat 
 
 1. Docker has a known issue if your system goes to sleep while the daemon is running. After your system wakes up, containers may run a lot slower.  The only known solution at this time is to restart the docker daemon.
+
+# Debugging
+
+To use the `--gdb` command line option on gridlabd docker images, the images must be run with the options `--cap-add=SYS_PTRACE --security-opt seccomp=unconfined` and the following command must be run in the container:
+~~~
+bash$ debuginfo-install glibc-2.17-222.el7.x86_64 libgcc-4.8.5-28.el7_5.1.x86_64 libstdc++-4.8.5-28.el7_5.1.x86_64.
+~~~
