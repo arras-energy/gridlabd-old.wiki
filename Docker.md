@@ -1,85 +1,64 @@
-To use the latest version of GridLAB-D with docker, install docker from see www.docker.com. Then run 
-~~~~
-host% docker pull gridlabd/slac-master:latest
-host% docker tag gridlabd/slac-master:latest gridlabd
-~~~~
-To get more information about available docker images, see https://hub.docker.com/u/gridlabd/.
+[[House]] -- Upgrade of residential house model
 
-To run your GridLAB-D docker image version of GridLAB-D:
-~~~~
-host% docker run -vit $(pwd):/model gridlabd gridlabd -W /model my_model.glm
-~~~~
+# Smart Fuse
 
-If you are using a system where command aliases are allowed (e.g., linux):
-~~~
-host% alias gridlabd='docker run -vit $(pwd):/model gld gridlabd -W /model'
-~~~
-You can add this command to your shell profile, e.g., `$HOME/.bash_profile`.
-After that you can use the simpler command
-~~~
-host% gridlabd my_model.glm
-~~~
+A smart fuse controller has been added to the house distribution panel model.  In addition to providing overcurrent protection, smart fuses also provide voltage control to maintain constant power.  This capability is implemented using the `circuit` method in the house object.
 
-## Docker control
+## Initialization
 
-To enable a docker image:
+When a house model is specified, the circuit specifications may be given using the <code>circuit</code> property.  The circuit specification is given as follows:
 ~~~
-localhost% gridlabd --docker enable <imagename>
+  circuit "maxamps: <MAXAMPS>; vmin: <VMIN>; vmax: <VMAX>; control: <POWER>"
 ~~~
-Subsequent gridlabd commands will use the docker image `gridlabd` instead of the local installation.
+where `<MAXAMPS>` is the current trip setting, `<VMIN>>` and `<VMAX>` as the lower and upper voltage control limits, and `<POWER>` is the power control setting.  If `maxamps` is omitted, the enduse trip current is used as the default.  If `vmin` is omitted, 0.95 pu.V is used as the default.  If `vmax` is omitted, 1.05 puV is used as the default. If `control` is omitted, the power controller is disabled.
 
-To disable a docker image:
-~~~
-localhost% gridlabd --docker disable
-~~~
-Subsequent gridlabd commands will use the local installation instead of the docker image `gridlabd`.
+# Gas end-uses
 
-To get a list of available and active docker images:
-~~~
-localhost% gridlabd --docker status
-REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-gridlabd/slac-master   latest              398e452f9a01        2 days ago          1.56GB
-gridlabd               latest              398e452f9a01        2 days ago          1.56GB
-~~~
-If the repository `gridlabd` is listed, then gridlabd will use the docker instance instead of the current installed version.
+The `gas_enduses` property can be set to a `|` separated list of end-uses that should be considered as supplied by natural gas instead of electricity.  These end-uses will still generate internal heat gains, but they will not present a load on the circuit to which they are assigned
 
-## Image clean-up 
+# Messages
 
-To clean-up resources - images, containers, volumes, and networks - not associated with a container: 
+After initialization, the `circuit` property accepts messages of the form
+~~~
+  <ENDUSE>&<COMMAND>
+~~~
+where `<STATUS>` is the enduse name of the circuit, and `<COMMAND>` is one of the commands described below.  
 
+In all cases, the message reply is a JSON string of the form
 ~~~
-host% docker system prune 
+  { "status" : "<STATUS>", "data" : "<DATA>" }
 ~~~
+where `<STATUS>` is either `ok` for successful commands, or `error` for unsuccessful commands.
 
-To remove any stopped containers and all unused images add a flag `-a` : 
+When the command is successful, the <code><<<DATA>>></code> block contains the following:
+~~~
+  { "breaker": "<STATE>", "maxamps": "<MAXAMPS>", "voltage": "<VOLTAGE>", "control": "<POWER>" }
+~~~
+where `<STATE>` is either `OPEN`, `CLOSED`, or `FAULT`.  The values of `<MAXAMPS>`, `<VOLTAGE>`, and `<POWER>` are given in units of Amps, Volts, and Watts, respectively.
 
-~~~
-host% docker system prune -a
-~~~
+When the command is unsuccessful, the `<DATA>` block contains the following:
+  {"info" : "<INFO>"}
 
-## Creating an image locally from a custom branch
+## STATUS
 
-If you'd like to create an image locally with a specific branch (ex `test_branch`) instead of pulling from DockerHub (where the default branch is `master`). 
-1. Clone the `dchassin/gridlabd` repository locally and switch to the desired branch (`test_branch`). 
-2. Navigate to `utilities/docker/centos` 
-3. Edit `Makefile.conf` to define `GRIDLABD_IMG=gridlabd/test_branch`, change the tag to `GRIDLABD_TAG=test` and change any other options as desired. 
-4. Build the image manually by running: 
-~~~
-host% make build-gridlabd
-~~~
-Note, you may first need to run 
-~~~
-host% make clean 
-~~~
-5. Run the image as described above 
+When a `STATUS` message is received, no action is taken and the reply message contains current state of the circuit.
 
-# Caveat 
+## RESET
 
-1. Docker has a known issue if your system goes to sleep while the daemon is running. After your system wakes up, containers may run a lot slower.  The only known solution at this time is to restart the docker daemon.
+When a `RESET` message is received, the circuit breaker is reset and the reply message contains current state of the circuit.
 
-# Debugging
+## OPEN
 
-To use the `--gdb` command line option on gridlabd docker images, the images must be run with the options `--cap-add=SYS_PTRACE --security-opt seccomp=unconfined` and the following command must be run in the container:
-~~~
-bash$ debuginfo-install glibc-2.17-222.el7.x86_64 libgcc-4.8.5-28.el7_5.1.x86_64 libstdc++-4.8.5-28.el7_5.1.x86_64.
-~~~
+When a `OPEN` message is received, the circuit breaker is tripped and the reply message contains current state of the circuit.
+
+## CONTROL
+
+When a `CONTROL=value` message is received, the circuit power control reference is set to `value` and the reply message contains current state of the circuit.
+
+# Controller Design
+
+The voltage control logic is implemented as follows.  
+* When the load is constant power, the circuit line voltage factor is set to `1.0`.  
+* If the constant current load is 0.0, then the voltage is `Vf=(R-P)/I`.
+* Otherwise the voltage is `Vf=(I^2-4(P-R)Z}-I)^(0.5)/(2Z)`, where `Z`, `I`, and `P` are the constant impedance, current, and power components of the loads, respectively, in Watts; `R` is the reference power in Watts, and `Vf` is the reference voltage in Volts.
+
