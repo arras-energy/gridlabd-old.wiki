@@ -1,89 +1,54 @@
-***
+# GridLAB-D Developer Guide
 
-**IMPORTANT NOTE**: As of 10/20/19 this wiki is transitioning to the project `docs/` folder.  The wikis are current for the master but not for the branches.  When the branch `restructure_install` PR [#374](https://github.com/dchassin/gridlabd/pull/374) is merged, this wiki will be obsolete and users will be redirected automatically to the GitHub `docs/` folder instead. At that time, this wiki will be only used for project administrator documentation and all user/developer wiki pages will be deleted.
+As of 11/13/19, this wiki is only for project administration. The user manuals for SLAC Gismo versions of GridLAB-D are deployed at [SLAC Gismo GridLAB-D Documentation](http://docs.gridlabd.us/). This documentation uses the [SLAC Gismo Docs-Browser](https://github.com/slacgismo/docs-browser), which allow developers to navigate the documentation of each branch separately.
 
-***
+Developer manuals, troubleshooting guides, and module guides are version specific and compiled when the application is build on a target host. You must start a server instance on that target host to view those documents. 
 
-The documentation for the current release of GridLAB-D is provided by the [GridLAB-D Project on ShoutWiki](http://gridlab-d.shoutwiki.com/wiki/Main_Page).  The documentation on this site is only for the improvements supported by this repository.
+If you are looking for documentation for the PNNL versions of GridLAB-D, please use the [ShoutWiki GridLAB-D Documentation](https://gridlabd.shoutwiki.org/).
 
-# How To
-* [[Install]]
-* [[Docker]]
-* [[CircleCI]]
+## Current Workflow
 
-# GLM Language
-* [[Curl]] macro
-* [[Dump]] directive
-* [[Insert]] macro
-* [[Events]] handlers
-* [[On_exit]] macro
-* [[Filter]] syntax
+1. The `master` branch is the default branch.
+2. The `develop` branch is used for active development targeted for the next merge into `master`. 
+3. All changes must be made to branches, including documentation changes, which must be made in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be review at the same time that code changes are reviewed during a Pull Request. 
+3. Please open a Draft Pull Request to obtain the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/dchassin/workflows/gridlabd) or by view the status of your Draft Pull Request. You may submit your Pull Request for review when it pass validation.
+4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored at the [GridLAB-D org repositories](https://hub.docker.com/orgs/gridlabd/repositories).
+5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time.
 
-# MySQL
-* [[Database]]
-* [[Player]]
-* [[Recorder]]
+## Developer System Setup
 
-# Server
-* [[Find]]
-* [[Modify]]
-* [[Read]]
+### `master`
 
-# Realtime mode
-* [[Enter_realtime]]
-* [[Realtime_metric]]
+To build the `master` branch and any branch from `master`, you must first manually prepare your system (which is host dependent).  For a rough guide see the `build-aux/setup*.sh` files of the `develop` branch.
 
-# Assert
-* [[Assert]]
+The regular build process is usually the following:
+~~~
+bash$ autoreconf -isf && ./configure
+bash$ make -j30 install
+bash$ gridlabd --version
+<check the version>
+bash$ gridlabd --validate
+<check that it works ok>
+~~~
 
-# Residential
-* [[House]]
-* [[Rbsa]]
-* [[Paneldump]]
+### `develop`
 
-# Commercial
-* [[Ceus]]
+To build the `develop` branch and any branch from `develop`, you must first setup your system using the installation script:
+~~~
+bash$ ./install.sh
+~~~
+This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7, Ubuntu 16 and 18, and Amazon 2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
 
-# Powerflow
-* [[Pole]]
-* [[Pole_configuration]]
+To rebuild and install your code after making local changes run the following command:
+~~~
+bash$ make install
+~~~
+again, and running validation
+~~~
+bash$ gridlabd --validate
+~~~
 
-# Gismo
-* [[Switch_coordinator]]
-
-# Transactive
-* [[Orderbook]]
-* [[Agent]]
-
-# Subcommands
-* [[Weather subcommand]] and [YouTube Tutorial](https://youtu.be/KTeOFbt-aiE)
-* [[Python subcommand]]
-* [[Library subcommand]]
-
-# Command line options
-* [[Automatic import conversion]]
-* --[[version]] command options
-* --[[daemon]] and --[[remote]] command line options
-* --[[gdb]], --[[lldb]], --[[valgrind]] command line options
-* --[[origin]] command line option
-* --[[cite]] command line option
-
-# Macros
-* #[[exec]]
-
-# Global variables
-* [[Deltamode_allowed]]
-* [[Glm_save_options]]
-* [[Ignore_errors]]
-* [[Filesave_options]]
-* [[Converter save options]]
-
-# New Capabilities
-* [[ISO8601]] date format
-* [[Json output]] format 
-* [[Json property]] format
-* [[Voltdump currdump]] options
-* [[Python]] module
-* [[Docker hub]] workflows
-* [[String]] property
-* [[Loader extensions]]
+The `develop` version can manage multiple versions of GridLAB-D on the same host running concurrently.  For more information use the command
+~~~
+bash$ gridlabd version help
+~~~
