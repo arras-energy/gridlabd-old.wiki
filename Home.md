@@ -1,6 +1,6 @@
-# GridLAB-D Developer Guide
+# SLAC-Gismo GridLAB-D Developer Guide
 
-As of 11/13/19, this wiki is only for project administration. The user manuals for SLAC Gismo versions of GridLAB-D are deployed at [SLAC Gismo GridLAB-D Documentation](http://docs.gridlabd.us/). This documentation uses the [SLAC Gismo Docs-Browser](https://github.com/slacgismo/docs-browser), which allow developers to navigate the documentation of each branch separately.
+As of 11/13/19, this wiki is only for project administration. The user manuals for SLAC-Gismo versions of GridLAB-D are deployed at [SLAC-Gismo GridLAB-D Documentation](http://docs.gridlabd.us/). This documentation uses the [SLAC-Gismo Docs-Browser](https://github.com/slacgismo/docs-browser), which allows developers to manage the documentation of each branch separately.
 
 Developer manuals, troubleshooting guides, and module guides are version specific and compiled when the application is build on a target host. You must start a server instance on that target host to view those documents. 
 
@@ -10,8 +10,8 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 1. The `master` branch is the default branch.
 2. The `develop` branch is used for active development targeted for the next merge into `master`. 
-3. All changes must be made to branches, including documentation changes, which must be made in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be review at the same time that code changes are reviewed during a Pull Request. 
-3. Please open a Draft Pull Request to obtain the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/dchassin/workflows/gridlabd) or by view the status of your Draft Pull Request. You may submit your Pull Request for review when it pass validation.
+3. Please make all changes in new or existing branches and submit a new [Draft Pull Request](https://github.com/dchassin/gridlabd/compare/develop...dchassin:new). Pull Requests must including documentation changes, which must be made in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be reviewed at the same time that code changes are reviewed after you submit your Draft Pull Request for review. 
+3. You may view the [Pull Requests](https://github.com/dchassin/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/dchassin/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it pass validation.
 4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored at the [GridLAB-D org repositories](https://hub.docker.com/orgs/gridlabd/repositories).
 5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time.
 
