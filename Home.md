@@ -1,3 +1,9 @@
+***
+
+**IMPORTANT NOTICE**: As of 1/6/2020 `slacgismo/gridlabd` is no longer a fork of `gridlab-d/gridlab-d`.
+
+***
+
 # SLAC-Gismo GridLAB-D Developer Guide
 
 As of 11/13/19, this wiki is only for project administration. The user manuals for SLAC-Gismo versions of GridLAB-D are deployed at [SLAC-Gismo GridLAB-D Documentation](http://docs.gridlabd.us/). This documentation uses the [SLAC-Gismo Docs-Browser](https://github.com/slacgismo/docs-browser), which allows developers to manage the documentation of each branch separately.
