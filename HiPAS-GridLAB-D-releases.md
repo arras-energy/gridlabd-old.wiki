@@ -1,4 +1,4 @@
-The following are the names given to major releases of HiPAS GridLAB-D.  Minor updates are numbered, using the format `name-1`, `name-2`, etc.
+The following are the niknames given to Docker container of major releases of HiPAS GridLAB-D.  The initial version is named `name-1`, and updates are numbered `name-2`, etc.
 
 - Anegasaki
 - Beauharnois
