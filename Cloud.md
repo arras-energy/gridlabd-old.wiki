@@ -1,4 +1,4 @@
-The US Version 4.2 of GridLAB-D is deployed using websites and REST servers in the domain `gridlabd.us`
+HiPAS GridLAB-D is deployed using websites and REST servers in the domain `gridlabd.us`
 
 # Access
 
