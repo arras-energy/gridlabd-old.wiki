@@ -1,4 +1,4 @@
-The following are the niknames given to Docker images for master updates of HiPAS GridLAB-D.  The initial version is named `name-1`, and updates are numbered `name-2`, etc.
+The following are the niknames given to Docker images for master updates of HiPAS GridLAB-D.  The initial version of a major update is named `name-1`, and updates are numbered `name-2`, etc.
 
 | Name            | Release date | Latest docker image |
 | --------------- | ------------ | ------------------- |
