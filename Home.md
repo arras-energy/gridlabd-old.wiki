@@ -27,10 +27,20 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 To build the `master` branch and any branch from `master`, you must first manually prepare your system (which is host dependent).  For a rough guide see the `build-aux/setup*.sh` files of the `develop` branch.
 
-The regular build process is usually the following:
+If you never installed HiPAS GridLAB-D on your system, you will need to run the install script:
+
 ~~~
-bash$ autoreconf -isf && ./configure
-bash$ make -j30 system
+bash$ git clone https://github.com/slacgismo/gridlabd
+bash$ cd gridlabd
+bash$ ./install.sh
+~~~
+
+This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7, Ubuntu 16 and 18, and Amazon 2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
+
+The regular build process is usually the following:
+
+~~~
+bash$ make reconfigure && make -j30 system
 bash$ gridlabd --version=install
 <check the version>
 bash$ gridlabd --validate
@@ -39,15 +49,9 @@ bash$ gridlabd --validate
 
 ### `develop`
 
-To build the `develop` branch and any branch from `develop`, you must first setup your system using the installation script:
-~~~
-bash$ ./install.sh
-~~~
-This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7, Ubuntu 16 and 18, and Amazon 2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
-
 To rebuild and install your code after making local changes, you should run the following command:
 ~~~
-bash$ make reconfigure && make system
+bash$ make reconfigure && make -j30 system
 ~~~
 again, and running validation
 ~~~
