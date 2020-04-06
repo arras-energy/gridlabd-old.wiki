@@ -2,31 +2,31 @@ The following are the niknames given to Docker images for master updates of HiPA
 
 | Name            | Release date | Latest docker image |
 | --------------- | ------------ | ------------------- |
-| Anegasaki
-| Beauharnois
-| Chiba
-| Dangjin
-| Eesti
-| Futtsu
-| Guri
-| Hanbit
-| Itaipu
-| JebelAli
-| Kori
-| Longtan
-| Murcia
-| Newberry
-| Olkaria
-| Pavagada
-| Qartas
-| RobertBourassa
-| Sayano
-| Tucurui
-| Vaasa
-| Waigaoqiao
-| Xiluodu
-| Yangjiang
-| Zaporizhia
+| anegasaki
+| beauharnois
+| chiba
+| dangjin
+| eesti
+| futtsu
+| guri
+| hanbit
+| itaipu
+| jebelali
+| kori
+| longtan
+| murcia
+| newberry
+| olkaria
+| pavagada
+| qartas
+| robertbourassa
+| sayano
+| tucurui
+| vaasa
+| waigaoqiao
+| xiluodu
+| yangjiang
+| zaporizhia
 
 Note: 
 1. These are names of major power stations. See [Wikipedia](https://en.wikipedia.org/wiki/List_of_largest_power_stations) for details.
