@@ -59,12 +59,12 @@ bash$ ./deploy.sh src docs.gridlabd.us
 ~~~
 
 All the remaining sites are configured using AWS Route 53 and S3, with redirection as follows:
-~~~
-| Site                 | Redirect                                                        |
-| -------------------- | --------------------------------------------------------------- |
-| code.gridlabd.us     | raw.githubusercontent.com/dchassin/gridlabd                     |
-| library.gridlabd.us  | raw.githubusercontent.com/dchassin/gridlabd-library/master/US/  |
-| source.gridlabd.us   | github.com/dchassin/gridlabd                                    |
-| template.gridlabd.us | raw.githubusercontent.com/dchassin/gridlabd-template/master/US/ |
-| weather.gridlabd.us  | raw.githubusercontent.com/dchassin/gridlabd-weather/master/US/  |
-~~~
+
+| Site                         | Redirect                                                                |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| http://code.gridlabd.us/     | https://raw.githubusercontent.com/dchassin/gridlabd/                    |
+| http://library.gridlabd.us/  | https://raw.githubusercontent.com/dchassin/gridlabd-library/master/US/  |
+| http://source.gridlabd.us/   | https://github.com/dchassin/gridlabd/                                   |
+| http://template.gridlabd.us/ | https://raw.githubusercontent.com/dchassin/gridlabd-template/master/US/ |
+| http://weather.gridlabd.us/  | https://raw.githubusercontent.com/dchassin/gridlabd-weather/master/US/  |
+| http://docker.gridlabd.us/   | https://hub.docker.com/orgs/slacgismo/repositories/                     |
