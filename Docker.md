@@ -1,6 +1,17 @@
-# Using docker
+# Finding a docker image
 
-See https://github.com/dchassin/gridlabd/tree/master/utilities/docker for DockerFile and a README file.
+The current docker images are available at http://docker.gridlabd.us/. 
+
+# Building a docker image
+
+To build a docker image of a particular branch, do the following:
+
+~~~
+bash$ git clone https://github.com/slacgismo/gridlabd -b <branchname> gridlabd
+bash$ cd gridlabd
+bash$ autoreconf -isf && ./configure
+bash$ make docker
+~~~
 
 ## Known Issues
 
