@@ -19,7 +19,7 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 3. Please make all changes in new or existing branches and submit a new [Draft Pull Request](https://github.com/dchassin/gridlabd/compare/develop...dchassin:new). Pull Requests must including documentation changes, which must be made in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be reviewed at the same time that code changes are reviewed after you submit your Draft Pull Request for review. 
 3. You may view the [Pull Requests](https://github.com/dchassin/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/dchassin/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it pass validation.
 4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored in the [GridLAB-D docker repositories](http://docker.gridlabd.us/).
-5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time. Containers for [[HiPAS GridLAB-D releases]] are named after major power plants.
+5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time. [[Docker images]] are named after major power plants.
 
 ## Developer System Setup
 
