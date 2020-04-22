@@ -64,7 +64,7 @@ All the remaining sites are configured using AWS Route 53 and S3, with redirecti
 | ---------------------------- | ----------------------------------------------------------------------- |
 | http://code.gridlabd.us/     | https://raw.githubusercontent.com/slacgismo/gridlabd/                    |
 | http://library.gridlabd.us/  | https://raw.githubusercontent.com/slacgismo/gridlabd-library/master/US/  |
-| http://source.gridlabd.us/   | https://github.com/dchassin/gridlabd/                                   |
+| http://source.gridlabd.us/   | https://github.com/slacgismo/gridlabd/                                   |
 | http://template.gridlabd.us/ | https://raw.githubusercontent.com/slacgismo/gridlabd-template/master/US/ |
 | http://weather.gridlabd.us/  | https://raw.githubusercontent.com/slacgismo/gridlabd-weather/master/US/  |
 | http://docker.gridlabd.us/   | https://hub.docker.com/orgs/slacgismo/repositories/                     |
