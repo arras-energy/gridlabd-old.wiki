@@ -34,7 +34,7 @@ http://source.gridlabd.us/pulls[/<number>]
 http://source.gridlabd.us/wiki/[<page-name>]
 ~~~
 
-This is the current entry point to browser the GridLAB-D open source code repository.
+This is the current entry point to browse the GridLAB-D open source code repository and git commands.
 
 ## template.gridlabd.us
 ~~~
