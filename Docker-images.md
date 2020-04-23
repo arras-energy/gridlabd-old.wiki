@@ -22,6 +22,7 @@ The following are the niknames given to Docker images for master updates of HiPA
 | robertbourassa
 | sayano
 | tucurui
+| unterweser
 | vaasa
 | waigaoqiao
 | xiluodu
