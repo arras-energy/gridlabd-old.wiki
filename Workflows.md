@@ -16,6 +16,8 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Merge `master` into `develop` branch using a normal merge.
 
+  - Change the base image `latest` tag in `.circleci/config.yml` to the current tag number.
+
   - List code changes (ie all PRs that are part of this release)
 
   - List current unresolved issues, if any. 
