@@ -42,6 +42,8 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 6. Push the image to DockerHub and update [Docker images]] page.
 
+7. Create a new `develop` branch.  Change the `.circleci/config.yml` to refer to the latest base image and open the pull request to stage the merge from `develop` to `master`.
+
 # Sandbox Workflow
 
 1. By convention any branch that is not named `master*` or `develop*` is not considered part of the managed workflows for HiPAS GridLAB-D.  Developers are recommended to name their private sandbox branches using the convention `username/<branch-name>`.
