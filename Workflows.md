@@ -48,6 +48,8 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Create the pull request to stage the merge from `develop` to `master`.
 
+  - Merge the new `develop` update to all the working `develop-*` branches.
+
 # Sandbox Workflow
 
 1. By convention any branch that is not named `master*` or `develop*` is not considered part of the managed workflows for HiPAS GridLAB-D.  Developers are recommended to name their private sandbox branches using the convention `username/<branch-name>`.
