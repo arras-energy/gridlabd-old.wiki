@@ -12,13 +12,21 @@ Developer manuals, troubleshooting guides, and module guides are version specifi
 
 If you are looking for documentation for the PNNL versions of GridLAB-D, please use the [ShoutWiki GridLAB-D Documentation](https://gridlabd.shoutwiki.org/).
 
-## Current Workflow
+## Workflow overview
 
 1. The `master` branch is the default branch.
+
 2. The `develop` branch is used for active development targeted for the next merge into `master`. 
-3. Please make all changes in new or existing branches and submit a new [Draft Pull Request](https://github.com/dchassin/gridlabd/compare/develop...dchassin:new). Pull Requests must including documentation changes, which must be made in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be reviewed at the same time that code changes are reviewed after you submit your Draft Pull Request for review. 
-3. You may view the [Pull Requests](https://github.com/dchassin/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/dchassin/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it pass validation.
-4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored in the [GridLAB-D docker repositories](http://docker.gridlabd.us/).
+
+3. Please make all changes in new or existing branches and submit a new Draft pull request. Pull Requests must include a list of code, documentation, and validation changes. 
+  - Code changes should be delivered using the current [[Coding guide]].
+  - Documentation is maintained in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be reviewed at the same time that code changes are reviewed after you submit your Draft pull request for review. See [[Documentation guide]] for details on writing docs for HiPAS GridLAB-D.
+  - Validation tests are delivered in `autotest` folders throughout the source tree. See [[Validation guide]] for details.
+
+3. You may view the [Pull Requests](https://github.com/slacgismo/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/slacgismo/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it passes validation.
+
+4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored in the [GridLAB-D docker repositories](http://docker.gridlabd.us/). See [[Docker images]] for a list of the latest images for each major release.
+
 5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time. [[Docker images]] are named after major power plants.
 
 ## Developer System Setup
@@ -27,7 +35,7 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 To build the `master` branch and any branch from `master`, you must first manually prepare your system (which is host dependent).  For a rough guide see the `build-aux/setup*.sh` files of the `develop` branch.
 
-If you never installed HiPAS GridLAB-D on your system, you will need to run the install script:
+If you have never installed HiPAS GridLAB-D on your system before, you will need to run the install script to prepare your system for development:
 
 ~~~
 bash$ git clone https://github.com/slacgismo/gridlabd
@@ -35,9 +43,9 @@ bash$ cd gridlabd
 bash$ ./install.sh
 ~~~
 
-This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7, Ubuntu 16 and 18, and Amazon 2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
+This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7 and 8, Ubuntu 16 and 18, and Amazon EC2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
 
-The regular build process is usually the following:
+The regular rebuild process is usually the following:
 
 ~~~
 bash$ make reconfigure && make -j30 system
