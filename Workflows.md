@@ -1,0 +1,43 @@
+# Development Workflow
+
+1. Make a new feature branch using a name starting with `develop-<name>`. This name format is required for docker to validate the branch when commits are pushed.
+
+2. Create a "Draft" pull request for the new feature branch to `develop`.  Assign the pull request to yourself, set the tags, and project.
+
+3. When the work is complete and the pull request validation on CircleCI and Docker returns true, set the pull request to "Ready for Review" and assign a reviewer.
+
+4. When the review is approved, merge the pull request to develop using a "Squash" merge.
+
+# Release Workflow
+
+The new release procedure of HiPAS GridLAB-D is as follows: 
+
+1. Stage `develop` branch to merge into `master`.
+
+  - Update `develop` with `master` branch first
+
+  - List code changes (ie all PRs that are part of this release)
+
+  - List current unresolved issues, if any. 
+
+2. Validate the `develop` branch on local system, CircleCI and DockerHub. If all tests pass move to the next step, otherwise resolve all issues.
+
+3. Merge `develop` into `master` using a "Rebase" merge.
+
+4. Ensure that DockerHub was able to build the image based on latest commit: `slacgismo/gridlabd:latest`
+
+5. Pull the latest `slacgismo/gridlabd` image and tag it with the next release name and number on the [[Docker images]] page. If the changes are minor, the next image number should be used. The next image name should use if the changes are major. Major changes include:
+
+  - Removal of deprecated functionality.
+
+  - Changes in functionality that are not forward compatible from the previous release. "Compatibility" refers to whether the simulation runs with the same inputs, but not whether the simulation produces the same results.
+
+6. Push the image to DockerHub and update [Docker images]] page.
+
+# Sandbox Workflow
+
+1. By convention any branch that is not named `master*` or `develop*` is not considered part of the managed workflows for HiPAS GridLAB-D.  Developers are recommended to name their private sandbox branches using the convention `username/<branch-name>`.
+
+2. Team sandboxes can be named similarly by using a team, project, and other conceptual grouping, e.g., `use-case/<scenario-name>`.
+
+3. A sandbox workflow may be turned into a development workflow by creating a new development branch from `develop` and "Squash" merging the sandbox branch into the new branch.  After this is completed the sandbox branch is deleted and the `Development Workflow` is followed.
