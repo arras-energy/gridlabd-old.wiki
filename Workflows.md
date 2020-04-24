@@ -28,7 +28,7 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Build and validate the Docker image of the `develop` branch on the local system.
 
-  All issues noted must be resolved before moving to Step 3.
+  - All issues noted must be resolved before moving to Step 3.
 
 3. Merge `develop` into `master` using a "Rebase" merge.
 
@@ -42,7 +42,11 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 6. Push the image to DockerHub and update [Docker images]] page.
 
-7. Create a new `develop` branch.  Change the `.circleci/config.yml` to refer to the latest base image and open the pull request to stage the merge from `develop` to `master`.
+7. Create a new `develop` branch.  
+
+  - Change the `.circleci/config.yml` to refer to the latest base image.
+
+  - Create the pull request to stage the merge from `develop` to `master`.
 
 # Sandbox Workflow
 
@@ -57,11 +61,17 @@ The release procedure of HiPAS GridLAB-D is as follows:
 There are three types of merges used in HiPAS Workflows.  Use of the correct merge is vital to preserving the integrity of the commit history as desired by the development team.
 
 1. Normal merge - This is used to merge `master -> develop`
+
   - Keeps all commits history of the feature branch and move them into the master branch
+
   - Adds an extra dummy commit to the master branch
+
 2. Rebase merge - This is used to merge `develop -> master`
+
   - Appends all commits history of the feature branch in the front of the master branch
+
 3. Squash merge - This is used to merge `develop-*` to `develop`
+
   - Groups all feature branch commits into one commit which it adds as a dummy commit to the front of the master branch
 
 <img src="https://i.stack.imgur.com/hUtiB.png">
