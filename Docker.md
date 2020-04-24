@@ -1,6 +1,6 @@
 # Finding a docker image
 
-The current docker images are available at http://docker.gridlabd.us/. 
+The current docker images are available at http://docker.gridlabd.us/. A list of tagged [[docker images]] is maintained.
 
 # Building a docker image
 
