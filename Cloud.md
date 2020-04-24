@@ -29,8 +29,8 @@ This provides direct access to the current copies of the library files.
 ~~~
 http://source.gridlabd.us/
 http://source.gridlabd.us/tree/<branch-name>[/<path-name>]
-http://source.gridlabd.us/issues[/<number>]
-http://source.gridlabd.us/pulls[/<number>]
+http://source.gridlabd.us/issue[/<number>]
+http://source.gridlabd.us/pull[/<number>]
 http://source.gridlabd.us/wiki/[<page-name>]
 ~~~
 
