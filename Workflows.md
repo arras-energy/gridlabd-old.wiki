@@ -10,17 +10,23 @@
 
 # Release Workflow
 
-The new release procedure of HiPAS GridLAB-D is as follows: 
+The release procedure of HiPAS GridLAB-D is as follows: 
 
-1. Stage `develop` branch to merge into `master`.
+1. Stage `develop` branch in preparation for the merge into `master`.
 
-  - Update `develop` with `master` branch first
+  - Merge `master` into `develop` branch using a normal merge.
 
   - List code changes (ie all PRs that are part of this release)
 
   - List current unresolved issues, if any. 
 
-2. Validate the `develop` branch on local system, CircleCI and DockerHub. If all tests pass move to the next step, otherwise resolve all issues.
+2. Validate the `develop` branch on local system, CircleCI and DockerHub. 
+
+  - Build, install, and validate the `develop` branch on the local system.
+
+  - Build and validate the Docker image of the `develop` branch on the local system.
+
+  All issues noted must be resolved before moving to Step 3.
 
 3. Merge `develop` into `master` using a "Rebase" merge.
 
@@ -41,3 +47,17 @@ The new release procedure of HiPAS GridLAB-D is as follows:
 2. Team sandboxes can be named similarly by using a team, project, and other conceptual grouping, e.g., `use-case/<scenario-name>`.
 
 3. A sandbox workflow may be turned into a development workflow by creating a new development branch from `develop` and "Squash" merging the sandbox branch into the new branch.  After this is completed the sandbox branch is deleted and the `Development Workflow` is followed.
+
+# Types of Merges
+
+The are three types of merges used in HiPAS Workflows.  The use of the correct merge is vital to preserving the integrity of the commit history as desired by the development team.
+
+1. Normal merge - This is used to merge `master -> develop`
+  - Keeps all commits history of the feature branch and move them into the master branch
+  - Adds an extra dummy commit to the master branch
+2. Rebase merge - This is used to merge `develop -> master`
+  - Appends all commits history of the feature branch in the front of the master branch
+3. Squash merge - This is used to merge `develop-*` to `develop`
+  - Groups all feature branch commits into one commit which it adds as a dummy commit to the front of the master branch
+
+<img src="https://i.stack.imgur.com/hUtiB.png">
