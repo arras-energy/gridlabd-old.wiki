@@ -4,30 +4,31 @@ The following are the nicknames given to Docker images for master updates of HiP
 | --------------- | ------------ | --------------------------------- |
 | anegasaki       | 200323       | [slacgismo/gridlabd:anegasaki-01](https://hub.docker.com/layers/slacgismo/gridlabd/anegasaki-01/images/sha256-1bd48f90689204f4dedc869398100432a20f2c2df5742f3bb948fee40790ce8a?context=explore)   |
 | beauharnois     | 200410       | [slacgismo/gridlabd:beauharnois-01](https://hub.docker.com/layers/slacgismo/gridlabd/beauharnois-01/images/sha256-964e4c34fe2b3cd5ec1b0ffff3cc2cc7896ba6c374cb02be7a1b68569437d3d9?context=explore) |
-| chiba           | 200424       | [slacgismo/gridlabd:chiba-01]() |
-| dangjin
-| eesti
-| futtsu
-| guri
-| hanbit
-| itaipu
-| jebelali
-| kori
-| longtan
-| murcia
-| newberry
-| olkaria
-| pavagada
-| qartas
-| robertbourassa
-| sayano
-| tucurui
-| unterweser
-| vaasa
-| waigaoqiao
-| xiluodu
-| yangjiang
-| zaporizhia
+| chiba           | 
+| dangjin         | 
+| eesti           | 
+| futtsu          | 
+| guri            | 
+| hanbit          | 
+| itaipu          | 
+| jebelali        | 
+| kori            | 
+| longtan         | 
+| murcia          | 
+| newberry        | 
+| olkaria         | 
+| pavagada        | 
+| qartas          | 
+| robertbourassa  | 
+| sayano          | 
+| tucurui         | 
+| unterweser      | 
+| vaasa           | 
+| waigaoqiao      | 
+| xiluodu         | 
+| yangjiang       | 
+| zaporizhia      | 
 
-Note: 
+Notes:
+1. The name of an image changes when the version has "major" changes such as removed deprecated functionality or a change that causes previously valid inputs to no longer be valid.  Changes in results are considered `minor` and only result in a change in the image number. 
 1. These are names of major power stations. See [Wikipedia](https://en.wikipedia.org/wiki/List_of_largest_power_stations) for details.
