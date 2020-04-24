@@ -8,7 +8,7 @@
 
 As of 11/13/19, this wiki is only for project administration. The user manuals for HiPAS GridLAB-D are deployed at [HiPAS GridLAB-D Documentation](http://docs.gridlabd.us/). This documentation uses the [SLAC-Gismo Docs-Browser](https://github.com/slacgismo/docs-browser), which allows developers to manage the documentation of each branch separately.
 
-Developer manuals, troubleshooting guides, and module guides are version specific and compiled when the application is build on a target host. You must start a server instance on that target host to view those documents. 
+Developer manuals, troubleshooting guides, and module guides are version specific and compiled when the application is build on a target host. You must start a web server instance on that target host to view those documents, e.g., using `python3 -m http.server`.
 
 If you are looking for documentation for the PNNL versions of GridLAB-D, please use the [ShoutWiki GridLAB-D Documentation](https://gridlabd.shoutwiki.org/).
 
