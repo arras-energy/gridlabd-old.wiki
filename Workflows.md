@@ -50,7 +50,7 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 # Types of Merges
 
-The are three types of merges used in HiPAS Workflows.  The use of the correct merge is vital to preserving the integrity of the commit history as desired by the development team.
+There are three types of merges used in HiPAS Workflows.  Use of the correct merge is vital to preserving the integrity of the commit history as desired by the development team.
 
 1. Normal merge - This is used to merge `master -> develop`
   - Keeps all commits history of the feature branch and move them into the master branch
