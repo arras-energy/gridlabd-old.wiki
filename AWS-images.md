@@ -12,7 +12,7 @@ The naming scheme is as follows:
 ## `master` Images
 
 ~~~
-gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-instance>/<image-name>-<version>
+gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<image-name>-<version>
 ~~~
 
 | Image name | Release date | AMI id | Remarks |
@@ -22,7 +22,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-instance>/<image-name>-<
 ## `develop` Images
 
 ~~~
-gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-instance>/<version>
+gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<version>
 ~~~
 
 | Image name | Release date | AMI id | Remarks |
