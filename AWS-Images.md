@@ -8,6 +8,8 @@ In the `search` field, enter `gridlabd`.  Click on the results in the "Community
 gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-instance>/<image-name>-<version>
 ~~~
 
+For a list of the latest image names, see [[Docker Images]]
+
 # Development Images
 
 ~~~
