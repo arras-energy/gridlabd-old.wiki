@@ -8,7 +8,9 @@ In the `search` field, enter `gridlabd`.  Click on the results in the "Community
 gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-instance>/<image-name>-<version>
 ~~~
 
-For a list of the latest image names, see [[Docker images]]
+| Image name | Release date | AMI id | Remarks |
+| ---- | ---- | ---- | ---- |
+| gridlabd/4.2.1-200508-master/ec2/beauharnois-03 |  2020-05-08 | ami-00a8193bfb5597fe0 | Other linux, 64-bit, EBS |
 
 # Development Images
 
