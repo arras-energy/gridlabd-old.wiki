@@ -1,5 +1,7 @@
 To create an EC2 instance using a public `gridlabd` AMI, go to the new EC2 console and click on `Launch instance`.
 
+Choose the "N. California" region.
+
 In the `Search for an AMI...` field, enter `gridlabd`.  Click on the results in the "Community AMIs" and select the GridLAB-D AMI you prefer.  
 
 Choose the instance type you want, and click `Review and Launch`.
