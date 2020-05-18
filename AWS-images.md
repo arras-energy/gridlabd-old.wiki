@@ -41,7 +41,7 @@ Development images are not updated as often because they're relatively easy to u
 ec2-user$ sudo bash
 root# cd /usr/local/src/gridlabd
 root# git pull
-root# git checkout develop
+root# git checkout your-branch-name
 root# make reconfigure && make system
 root# gridlabd --validate
 ~~~
