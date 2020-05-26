@@ -32,6 +32,8 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time. [[Docker images]] are named after major power plants.
 
+For additional details on workflows, see [[Workflows]].
+
 ## Developer System Setup
 
 ### `master`
