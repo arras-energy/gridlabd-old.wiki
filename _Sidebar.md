@@ -2,14 +2,14 @@
 
 ## [[Cloud]]
 
-### [[AWS Images]]
+  - [[AWS Images]]
 
-### [[Docker Images]]
+  - [[Docker Images]]
 
 ## [[Workflows]]
 
-### [[Coding Guide]]
+  - [[Coding Guide]]
 
-### [[Documentation Guide]]
+  - [[Documentation Guide]]
 
-### [[Validation Guide]]
+  - [[Validation Guide]]
