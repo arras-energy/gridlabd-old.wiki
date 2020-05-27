@@ -17,7 +17,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-master/<base-image>/<release-name>-<ver
 
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
-| gridlabd/4.2.1-200508-master/ec2/beauharnois-03 |  2020-05-08 | ami-00a8193bfb5597fe0 | Other linux, 64-bit, EBS |
+| `gridlabd/4.2.1-200508-master/ec2/beauharnois-03` |  2020-05-08 | `ami-00a8193bfb5597fe0` | Other linux, 64-bit, EBS |
 
 ## `develop` Images
 
@@ -27,7 +27,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<version>
 
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
-| gridlabd/4.2.1-200515-develop/ec2-t2.micro/02 |  2020-05-15 | ami-08b6bdcd64625ed34 | Other linux, 64-bit, EBS |
+| `gridlabd/4.2.1-200515-develop/ec2-t2.micro/02` |  2020-05-15 | `ami-08b6bdcd64625ed34` | Other linux, 64-bit, EBS |
 
 ### Updating `develop` images
 
