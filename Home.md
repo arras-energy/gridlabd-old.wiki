@@ -71,6 +71,16 @@ again, and running validation
 bash$ gridlabd --validate
 ~~~
 
+If you would like to use the system debugger, you can rebuild with debugging symbols enabled using the following command:
+~~~
+bash$ make reconfigure-debug && make -j30 system
+~~~
+Then you can use the debugger subcommand to load gridlabd in the system debugger, e.g.,
+~~~
+bash$ gridlabd [lldb|gdb] ...
+~~~
+where `lldb` is used for macOS system and `gdb` for Linux systems.
+
 The `develop` version can manage multiple versions of HiPAS GridLAB-D on the same host running concurrently.  For more information use the command
 ~~~
 bash$ gridlabd version help
