@@ -62,6 +62,21 @@ bash$ gridlabd --validate
 
 ### `develop`
 
+To download the development branch, use the following command:
+
+~~~
+bash$ git clone http://source.gridlabd.us/ -b develop gridlabd
+bash$ cd gridlabd
+~~~
+
+If you plan to make changes to the code, creating a new branch is strongly advised, as the `develop` branch is protected:
+
+~~~
+bash$ git checkout -b develop-new-branch
+~~~
+
+after which you can safely make your changes.
+
 To rebuild and install your code after making local changes, you should run the following command:
 ~~~
 bash$ make reconfigure && make -j30 system
