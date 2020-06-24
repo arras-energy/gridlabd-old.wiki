@@ -43,7 +43,7 @@ To build the `master` branch and any branch from `master`, you must first manual
 If you have never installed HiPAS GridLAB-D on your system before, you will need to run the install script to prepare your system for development:
 
 ~~~
-bash$ git clone https://github.com/slacgismo/gridlabd
+bash$ git clone http://source.gridlabd.us/ gridlabd
 bash$ cd gridlabd
 bash$ ./install.sh
 ~~~
