@@ -28,6 +28,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<version>
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
 | `gridlabd/4.2.1-200515-develop/ec2-t2.micro/02` |  2020-05-15 | `ami-08b6bdcd64625ed34` | Other linux, 64-bit, EBS |
+| `gridlabd/4.2.1-200705-develop_fix_amzn_2_setup/ec2/beauharnois-07` | 2020-07-05 | `ami-02de13e1e03ec0a96` | Other linux, 64-bit, EBS |
 
 ### Updating `develop` images
 
