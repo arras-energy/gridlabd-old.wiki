@@ -29,7 +29,18 @@ gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<version>
 | ---- | ---- | ---- | ---- |
 | `gridlabd/4.2.1-200515-develop/ec2-t2.micro/02` |  2020-05-15 | `ami-08b6bdcd64625ed34` | Other linux, 64-bit, EBS |
 
-### Updating `develop` images
+### Building an image
+
+You may launch an instance of your own branch using EC2 Launch Instance.  This process is designed to work with `Amazon Linux 2 AMI (HVM), SSD Volume Type` AMI. When you have a shell running, do the follow 
+
+~~~
+[ec2-user@ip-<instance-ip-address> ~]$ sudo yum install git -q -y
+You need to be root to perform this command.
+[ec2-user@ip-<instance-ip-address> ~]$ sudo git clone http://source.gridlabd.us/ -b <your-branch-name> /usr/local/src/gridlabd 
+[ec2-user@ip-<instance-ip-address> ~]$ sudo /usr/local/src/gridlabd/install.sh -v
+~~~
+
+### Updating an image
 
 Development images are not updated as often because they're relatively easy to update as needed.
 
