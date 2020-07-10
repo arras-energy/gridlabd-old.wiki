@@ -40,7 +40,11 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Changes in functionality that are not forward compatible from the previous release. "Compatibility" refers to whether the simulation runs with the same inputs, but not whether the simulation produces the same results.
 
-6. Push the image to DockerHub and update [Docker images]] page.
+6. Update the release images
+
+  - Push the image to DockerHub and update [Docker images]] page.
+
+  - Generate the new AWS image.
 
 7. Create a new `develop` branch.  
 
