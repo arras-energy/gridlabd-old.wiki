@@ -17,7 +17,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-master/<base-image>/<release-name>-<ver
 
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
-| `hipas-gridlabd-4.2.1-200709-master/ec2/beauharnois-08` |  2020-07-09 | `ami-0c7cb53ef5e4ec739 ` | Other linux, 64-bit, EBS |
+| `hipas-gridlabd-4.2.1-200709-master/etc/beauharnois-08` |  2020-07-09 | `ami-02668081233b77fba ` | Other linux, 64-bit, EBS |
 
 ## `develop` Images
 
