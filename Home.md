@@ -16,15 +16,21 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 1. The `master` branch is the default branch.
 
-2. The `develop` branch is used for active development targeted for the next merge into `master`. 
+  - The `develop` branch is used for active development targeted for the next merge into `master`. Each update of `master` will receive the next `patch` number in in the current `minor` sequence, e.g., `4.2.n -> 4.2.(n+1)`
 
-3. Please make all changes in new or existing branches and submit a new Draft pull request. Pull Requests must include a list of code, documentation, and validation changes. 
+  - The `minor` branch is used for pull requests that are to be deployed to master with the next minor update, e.g., `4.n.x -> 4.(n+1)/.0`.  Minor updates are intended for significant new capabilities that are otherwise fully compatible with the existing version.  Removal of deprecated capabilities is not permitted in a minor update.
+
+  - The `major` branch is used for pull requests that are to be deployed to master with the next major update, e.g., `n.x.y -> (n+1).0.0`. Major updates are intended for significant new capabilities that are incompatible with the existing version.  Removal of deprecated capabilities is permitted in a major update provide the capability has been deprecated for at least one minor update.
+
+2. Please make all changes in new or existing `develop-*` branches and submit a new Draft pull request to `develop`. Pull Requests must include a list of code, documentation, and validation changes. 
 
   - Code changes should be delivered using the current [[Coding guide]].
 
   - Documentation is maintained in the `docs` folder of the same branch in which the code changes are introduced. Documentation changes will be reviewed at the same time that code changes are reviewed after you submit your Draft pull request for review. See [[Documentation guide]] for details on writing docs for HiPAS GridLAB-D.
 
   - Validation tests are delivered in `autotest` folders throughout the source tree. See [[Validation guide]] for details.
+
+  - Pull Requests to `develop` may be retargeted for `minor` or `major` by the project managers.
 
 3. You may view the [Pull Requests](https://github.com/slacgismo/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/slacgismo/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it passes validation.
 
