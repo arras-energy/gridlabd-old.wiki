@@ -46,13 +46,19 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Generate the new AWS image.
 
-7. Create a new `develop` branch.  
+7. Create a new `develop` branch from `master`.  
 
   - Change the `.circleci/config.yml` to refer to the latest base image.
+
+  - Update the patch number in `gldcore/version.h`
 
   - Create the pull request to stage the merge from `develop` to `master`.
 
   - Merge the new `develop` update to all the working `develop-*` branches.
+
+8. Merge the new `master` into the existing `minor` and `major` workflows
+
+  - Merge the updated `minor` and `major` branches into the respected `minor-*` and `major-*` branches.
 
 # Sandbox Workflow
 
