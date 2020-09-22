@@ -1,4 +1,4 @@
-The following workflow is an example from ICA use-case.
+The following workflow is an example for an ICA use-case.
 1. Create branch for a feature from the head use_case branch. This only needs to be done once per feature.
 
 |Command|Result|
