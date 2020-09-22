@@ -16,4 +16,4 @@ HiPAS GridLAB-D Developer Wiki
 
   - [[Validation Guide]]
 
-  - [[GitHub Workflow for ICA]]
+  - [[Workflow for Use-case development]]
