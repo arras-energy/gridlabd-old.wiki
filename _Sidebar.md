@@ -16,4 +16,4 @@ HiPAS GridLAB-D Developer Wiki
 
   - [[Validation Guide]]
 
-  - [[Workflow for Use-case development]]
+  - [[Workflow for Use case feature development]]
