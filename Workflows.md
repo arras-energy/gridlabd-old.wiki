@@ -60,6 +60,8 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Merge the updated `minor` and `major` branches into the respected `minor-*` and `major-*` branches.
 
+9. Draft the tag/release with the update to master using the version number (e.g., X.Y.Z) and release name (e.g., Name-Z).
+
 # Sandbox Workflow
 
 1. By convention any branch that is not named `master*` or `develop*` is not considered part of the managed workflows for HiPAS GridLAB-D.  Developers are recommended to name their private sandbox branches using the convention `username/<branch-name>`.
