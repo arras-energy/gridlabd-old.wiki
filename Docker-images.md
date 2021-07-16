@@ -3,7 +3,7 @@ The following are the nicknames given to Docker images for master updates of HiP
 | Name            | Release date | Latest docker image               |
 | --------------- | ------------ | --------------------------------- |
 | anegasaki       | 200323       | [slacgismo/gridlabd:anegasaki-01](https://hub.docker.com/layers/slacgismo/gridlabd/anegasaki-01/images/sha256-1bd48f90689204f4dedc869398100432a20f2c2df5742f3bb948fee40790ce8a?context=explore)   |
-| beauharnois     | 210615       | [slacgismo/gridlabd:beauharnois-23](https://hub.docker.com/layers/slacgismo/gridlabd/beauharnois-23/images/sha256-8ef9197c1dd0518b483d388bd6f88bf62b0f50991ad9efa2dd5066711f4c26a9?context=repo) | 
+| beauharnois     | 210716       | [slacgismo/gridlabd:beauharnois-24](https://hub.docker.com/layers/slacgismo/gridlabd/beauharnois-24/images/sha256-648b1ad2f943f1de7537d2e2e4892594b04f3ab6dd4c57e042aa2923598bf7aa?context=repo) | 
 | chiba           | 
 | dangjin         |
 | eesti           | 
