@@ -12,6 +12,8 @@ HiPAS GridLAB-D Developer Wiki
 
   - [[Coding Guide]]
 
+  - [[Building Guide]]
+
   - [[Documentation Guide]]
 
   - [[Validation Guide]]
