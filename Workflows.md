@@ -16,13 +16,13 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Merge `master` into `develop` branch using a normal merge.
 
-  - Change the base image `latest` tag in `.circleci/config.yml` to the current tag number.
+  - Change the base image `latest` tag in `.github/config.yml` to the current tag number.
 
   - List code changes (ie all PRs that are part of this release)
 
   - List current unresolved issues, if any. 
 
-2. Validate the `develop` branch on local system, CircleCI and DockerHub. 
+2. Validate the `develop` branch on local system, GitHub Workflow and DockerHub. 
 
   - Build, install, and validate the `develop` branch on the local system.
 
@@ -32,9 +32,9 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 3. Merge `develop` into `master` using a "Rebase" merge.
 
-4. Ensure that DockerHub was able to build the image based on latest commit: `slacgismo/gridlabd:latest`
+4. Manually build docker image `host%: cd docker && docker build .` and tag the image `slacgismo/gridlabd:latest.
 
-5. Pull the latest `slacgismo/gridlabd` image and tag it with the next release name and number on the [[Docker images]] page. If the changes are minor, the next image number should be used. The next image name should use if the changes are major. Major changes include:
+5. Re-tag the latest `slacgismo/gridlabd` with the next release name and number on the [[Docker images]] page. If the changes are minor, the next image number should be used. The next image name should use if the changes are major. Major changes include:
 
   - Removal of deprecated functionality.
 
@@ -42,13 +42,13 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 6. Update the release images
 
-  - Push the image to DockerHub and update [Docker images]] page.
+  - Push the image to DockerHub with next tag name and update [Docker images]] page.
 
   - Generate the new AWS image.
 
 7. Create a new `develop` branch from `master`.  
 
-  - Change the `.circleci/config.yml` to refer to the latest base image.
+  - Change the `.github/config.yml` to refer to the latest base image.
 
   - Update the patch number in `gldcore/version.h`
 
