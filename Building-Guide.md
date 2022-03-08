@@ -1,4 +1,4 @@
-This build guide is intended for developers who will be frequently building and debugging multiple version of HiPAS GridLAB-D on their systems.
+This build guide is intended for developers who will be frequently building and debugging multiple versions of HiPAS GridLAB-D on their systems.
 
 # Build files and Folders
 
@@ -65,4 +65,16 @@ There are many targets support by `make`. To get a comprehensive list, use `make
 - `clean-wc`: This target removes all the untracked files in the source tree.
 
 - `reconfigure`: This target regenerates and runs the `configure` file after the branch name has changed.  This is necessary before using `make system` to avoid target folder inconsistencies due to the change in the branch name.
+
+# Selecting versions and platforms
+
+HiPAS GridLAB-D includes a version control subcommand that allow developers to quickly change the version in use by the system.  
+
+- Show the current version: `gridlabd version show`
+
+- Obtain a list of installed versions: `gridlabd version list`
+
+- Set the version for the system: `gridlabd version set NAME`
+
+- Remove a version from the system: `gridlabd version delete NAME`
 
