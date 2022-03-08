@@ -70,7 +70,7 @@ Containers provide immutable images which can be used to ensure indefinitely rep
 
 ## Continuous Integration
 
-GridLAB-D branches are validated using CircleCI and Docker Hub.  The CircleCI validation is controlled by the source file `.circleci/config.yml` and the Docker Hub validation is controlled by the source file `docker/Dockerfile`.
+GridLAB-D branches are validated using GitHub workflows and Docker Hub.  The GitHub validation is controlled by the source file `.github/workflows/master.yml` and `.github/workflows/develop.yml`. Docker Hub validation is controlled by the source file `docker/Dockerfile`.
 
 At this time, there is no automated deployment of containers using CI tools.
 
