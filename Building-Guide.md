@@ -68,7 +68,7 @@ There are many targets support by `make`. To get a comprehensive list, use `make
 
 # Selecting versions and platforms
 
-HiPAS GridLAB-D includes a version control subcommand that allow developers to quickly change the version in use by the system.  
+HiPAS GridLAB-D includes a version control subcommand that allow developers to quickly change the version in use by the local host.  
 
 - Show the current version: `gridlabd version show`
 
@@ -77,4 +77,13 @@ HiPAS GridLAB-D includes a version control subcommand that allow developers to q
 - Set the version for the system: `gridlabd version set NAME`
 
 - Remove a version from the system: `gridlabd version delete NAME`
+
+In addition, the `docker` subcommand can be used to enable the use of a docker image instead of the locally installed build. When a docker image tag name `gridlabd` exists, then the local gridlabd will use the docker image instead of the local install.
+
+- To enable a docker image: `gridlabd docker enable NAME`
+
+- To disable a docker image: `gridlabd docker disable`
+
+- To determine the docker image status: `gridlabd docker status`
+
 
