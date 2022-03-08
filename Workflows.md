@@ -4,7 +4,7 @@
 
 2. Create a "Draft" pull request for the new feature branch to `develop`.  Assign the pull request to yourself, set the tags, and project.
 
-3. When the work is complete and the pull request validation on CircleCI and Docker returns true, set the pull request to "Ready for Review" and assign a reviewer.
+3. When the work is complete and the pull request validation on GitHub and Docker returns true, set the pull request to "Ready for Review" and assign a reviewer.
 
 4. When the review is approved, merge the pull request to develop using a "Squash" merge.
 
@@ -16,7 +16,7 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
   - Merge `master` into `develop` branch using a normal merge.
 
-  - Change the base image `latest` tag in `.github/config.yml` to the current tag number.
+  - Update `gldcore/version.h` to new version being staged for release.
 
   - List code changes (ie all PRs that are part of this release)
 
@@ -32,7 +32,7 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 3. Merge `develop` into `master` using a "Rebase" merge.
 
-4. Manually build docker image `host%: cd docker && docker build .` and tag the image `slacgismo/gridlabd:latest.
+4. Manually build docker image `host%: cd docker && docker build .` and tag the image `slacgismo/gridlabd:latest`.
 
 5. Re-tag the latest `slacgismo/gridlabd` with the next release name and number on the [[Docker images]] page. If the changes are minor, the next image number should be used. The next image name should use if the changes are major. Major changes include:
 
@@ -48,13 +48,12 @@ The release procedure of HiPAS GridLAB-D is as follows:
 
 7. Create a new `develop` branch from `master`.  
 
-  - Change the `.github/config.yml` to refer to the latest base image.
-
   - Update the patch number in `gldcore/version.h`
 
   - Create the pull request to stage the merge from `develop` to `master`.
 
-  - Merge the new `develop` update to all the working `develop-*` branches.
+  - Merge the new `develop` update to all the working `develop-*` branches. Verify Github workflow have passed all the checks.
+
 
 8. Merge the new `master` into the existing `minor` and `major` workflows
 
