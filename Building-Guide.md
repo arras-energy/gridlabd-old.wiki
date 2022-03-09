@@ -86,4 +86,35 @@ In addition, the `docker` subcommand can be used to enable the use of a docker i
 
 - To determine the docker image status: `gridlabd docker status`
 
+## Pro-tip
 
+When developing code in docker images you can map your local host's files in the source volume in the docker container.  For example, you can clone the repository on your local host:
+
+~~~
+$ git clone https://source.gridlabd.us/ -b develop gridlabd
+~~~
+
+This allows you to edit and do git operation on your local host.
+
+Then you can start the docker container to build and test the system:
+
+~~~
+$ docker run -it -v $PWD/gridlabd:/usr/local/src/gridlabd slacgismo/gridlabd:latest bash
+# cd /usr/local/src/gridlabd
+# export MAKEFLAGS=-j$(nproc)
+# autoreconf -isf && ./configure && make system
+...
+# gridlabd -T 0 --validate
+...
+~~~
+
+If you want to test installs from scratch, the do the following:
+
+~~~
+$ docker run -it -v $PWD/gridlabd:/usr/local/src/gridlabd BASEIMAGE bash
+# cd /usr/local/src/gridlabd
+# ./install.sh -v
+...
+~~~
+
+where `BASEIMAGE` is the desired docker base container image, e.g., `debian:10`, `ubuntu:20_04`.
