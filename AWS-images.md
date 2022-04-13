@@ -18,7 +18,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-master/<base-image>/<release-name>-<ver
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
 | `hipas-gridlabd-4.2.1-200709-master/etc/beauharnois-08` |  2020-07-09 | `ami-02668081233b77fba ` | Other linux, 64-bit, EBS |
-| `gridlabd/4.2.31-220412-master-ec2/beauharnois-31` |  2022-04-13 | `ami-02119b192f1956713` | Other linux, 64-bit, EBS |
+| `gridlabd/4.2.31-220412-master-ec2/beauharnois-31` |  2022-04-13 | `ami-0798be295aee1019f` | Other linux, 64-bit, EBS |
 ## `develop` Images
 
 ~~~
@@ -28,7 +28,7 @@ gridlabd/<major>.<minor>.<patch>-<build>-<branch>/<base-image>/<version>
 | Image name | Release date | AMI id | Remarks |
 | ---- | ---- | ---- | ---- |
 | `gridlabd/4.2.1-200515-develop/ec2-t2.micro/02` |  2020-05-15 | `ami-08b6bdcd64625ed34` | Other linux, 64-bit, EBS |
-| `gridlabd/4.3.1-220412-develop-ec2/beauharnois-31` |  2022-04-13 | `ami-0648ce8b3a963073d` | Other linux, 64-bit, EBS |
+| `gridlabd/4.3.1-220412-develop-ec2/beauharnois-31` |  2022-04-13 | `ami-0798be295aee1019f` | Other linux, 64-bit, EBS |
 ### Building an image
 
 You may launch an instance of your own branch using EC2 Launch Instance.  This process is designed to work with `Amazon Linux 2 AMI (HVM), SSD Volume Type` AMI. When you have a shell running, do the follow 
