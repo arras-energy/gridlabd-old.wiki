@@ -2,6 +2,8 @@ HiPAS GridLAB-D Developer Wiki
 ----
 ### [[Home]]
 
+  - [[Resources]]
+
 ### [[Cloud]]
 
   - [[AWS Images]]
