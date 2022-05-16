@@ -4,3 +4,4 @@ TODO: Jimmy to document all online resource
 | ------------ | -------- | -------- | ----------- |
 | `source.gridlabd.us` | (NA) | https://github.com/slacgismo/gridlabd |
 | `code.gridlabd.us` | `URL`/`BRANCH`/`PATHNAME` | https://raw.githubusercontent.com/slacgismo/gridlabd |
+| `develop.code.gridlabd.us` | `URL`/`BRANCH`/`PATHNAME` | https://raw.githubusercontent.com/slacgismo/gridlabd/develop/ |
