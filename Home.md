@@ -54,7 +54,13 @@ bash$ cd gridlabd
 bash$ ./install.sh
 ~~~
 
-This might take a few minutes. At this time, only a few platforms are supported, e.g., Mac OS X (Darwin 17 and 18), Linux (Centos 7 and 8, Ubuntu 16 and 18, and Amazon EC2).  If you are using a different platform, please use the install script of the system that most closely resembles yours. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
+This might take a few minutes. If it fails, you will have to consult the log to determine why, and fix the problem manually. If you want to force a manual build you can use the following command:
+
+~~~
+bash$ make -i system
+~~~
+
+At this time, not all platforms are supported, but the most common ones are, e.g., Mac OS X (Darwin), Linux (Oracle Linux, Ubuntu, Debian, and Amazon EC2).  If you are using a different platform, please use the install script of the system that most closely resembles what you need. The install scripts are located in the `build-aux` folder and use the naming convention `setup-<type>-<version>.sh`. For developers, these scripts are fairly self-explanatory.
 
 The regular rebuild process is usually the following:
 
