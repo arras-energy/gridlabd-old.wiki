@@ -1,5 +1,3 @@
-TODO: Jimmy to document all online resource
-
 | Resource URL | Protocol | Location | Description |
 | ------------ | -------- | -------- | ----------- |
 | `source.gridlabd.us` | (NA) | https://github.com/slacgismo/gridlabd ||
